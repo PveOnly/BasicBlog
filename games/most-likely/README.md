@@ -9,3 +9,6 @@ data is sent to a server.
 
 The game supports touch, mouse, keyboard, and single-remote navigation. Player
 portraits are generated locally as PNG images at runtime.
+
+English and French are included. The selected language is stored in the browser
+and can be changed before, during, or after a game without resetting progress.

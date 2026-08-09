@@ -1,6 +1,122 @@
 const ROSTER_KEY = "most-likely-roster-v1";
 const HISTORY_KEY = "most-likely-history-v1";
+const LANGUAGE_KEY = "most-likely-language-v1";
 const MAX_PLAYERS = 12;
+
+const TRANSLATIONS = {
+  en: {
+    pageTitle: "Most Likely To",
+    pageDescription: "A TV-friendly party game for finding out who is most likely to do almost anything.",
+    games: "Games",
+    gameName: "Most Likely To",
+    pastGames: "Past games",
+    partySetup: "Party setup",
+    whoIsPlaying: "Who is playing?",
+    playerName: "Player name",
+    addPlayer: "Add player",
+    numberOfPrompts: "Number of prompts",
+    startGame: "Start game",
+    skip: "Skip",
+    currentChoice: "Current choice",
+    chooseSomeone: "Choose someone",
+    confirmChoice: "Confirm choice",
+    finalResults: "Final results",
+    holidaySuperlatives: "Holiday superlatives",
+    gameComplete: "Game complete",
+    editPlayers: "Edit players",
+    playAgain: "Play again",
+    savedOnDevice: "Saved on this device",
+    noCompletedGames: "No completed games yet.",
+    enterName: "Enter a name",
+    groupFull: "Group is full",
+    groupAppears: "Your group will appear here",
+    addOneFriend: "Add 1 more friend",
+    addFriends: "Add {count} more friends",
+    playersReady: "{count} players ready",
+    removePlayer: "Remove {name}",
+    alreadyInGroup: "{name} is already in the group.",
+    groupAlreadyFull: "The group is already full.",
+    roundCount: "Round {current} of {total}",
+    nomination: "{count} nomination",
+    nominations: "{count} nominations",
+    mostLikelyPrefix: "Who is most likely to ",
+    confirmPlayer: "Confirm {name}",
+    firstNomination: "First nomination",
+    nominationsTonight: "{count} nominations tonight",
+    nextPrompt: "Next prompt",
+    seeResults: "See results",
+    tieAtTop: "Tie at the top",
+    mostNominated: "Most nominated",
+    mostLikelyMoment: "Most likely to {prompt}",
+    escapedNominations: "Escaped every nomination",
+    completedGame: "Completed game",
+    prompts: "{count} prompts",
+    view: "View",
+    deleteSavedGame: "Delete saved game",
+    deleteConfirmation: "Delete this saved game?",
+    savedGameDeleted: "Saved game deleted.",
+    backToGames: "Back to all games",
+    closePastGames: "Close past games",
+    switchLanguage: "Passer en français",
+    playersLabel: "Players",
+  },
+  fr: {
+    pageTitle: "Qui serait le plus...",
+    pageDescription: "Un jeu de soirée convivial sur TV pour découvrir qui serait le plus susceptible de tout faire.",
+    games: "Jeux",
+    gameName: "Qui serait...",
+    pastGames: "Parties passées",
+    partySetup: "Configuration",
+    whoIsPlaying: "Qui joue ?",
+    playerName: "Nom du joueur",
+    addPlayer: "Ajouter le joueur",
+    numberOfPrompts: "Nombre de questions",
+    startGame: "Commencer",
+    skip: "Passer",
+    currentChoice: "Choix actuel",
+    chooseSomeone: "Choisissez quelqu'un",
+    confirmChoice: "Confirmer",
+    finalResults: "Résultats finaux",
+    holidaySuperlatives: "Palmarès des vacances",
+    gameComplete: "Partie terminée",
+    editPlayers: "Modifier les joueurs",
+    playAgain: "Rejouer",
+    savedOnDevice: "Enregistrées sur cet appareil",
+    noCompletedGames: "Aucune partie terminée.",
+    enterName: "Entrez un nom",
+    groupFull: "Le groupe est complet",
+    groupAppears: "Votre groupe apparaîtra ici",
+    addOneFriend: "Ajoutez encore 1 ami",
+    addFriends: "Ajoutez encore {count} amis",
+    playersReady: "{count} joueurs prêts",
+    removePlayer: "Retirer {name}",
+    alreadyInGroup: "{name} est déjà dans le groupe.",
+    groupAlreadyFull: "Le groupe est déjà complet.",
+    roundCount: "Question {current} sur {total}",
+    nomination: "{count} vote",
+    nominations: "{count} votes",
+    mostLikelyPrefix: "Qui serait le plus susceptible de ",
+    confirmPlayer: "Confirmer {name}",
+    firstNomination: "Premier vote",
+    nominationsTonight: "{count} votes ce soir",
+    nextPrompt: "Question suivante",
+    seeResults: "Voir les résultats",
+    tieAtTop: "Égalité en tête",
+    mostNominated: "Plus désigné(e)",
+    mostLikelyMoment: "Le plus susceptible de {prompt}",
+    escapedNominations: "Aucun vote reçu",
+    completedGame: "Partie terminée",
+    prompts: "{count} questions",
+    view: "Voir",
+    deleteSavedGame: "Supprimer la partie",
+    deleteConfirmation: "Supprimer cette partie enregistrée ?",
+    savedGameDeleted: "Partie enregistrée supprimée.",
+    backToGames: "Retour à tous les jeux",
+    closePastGames: "Fermer les parties passées",
+    switchLanguage: "Switch to English",
+    playersLabel: "Joueurs",
+  },
+};
 
 const AVATAR_PALETTES = [
   ["#ef776d", "#ffd36f"],
@@ -18,75 +134,75 @@ const AVATAR_PALETTES = [
 ];
 
 const CATEGORIES = {
-  holiday: { label: "Holiday chaos", icon: "\u{2708}\u{FE0F}" },
-  social: { label: "Friend-group energy", icon: "\u{1F389}" },
-  food: { label: "Food and drink", icon: "\u{1F355}" },
-  future: { label: "Future headlines", icon: "\u{1F52E}" },
-  everyday: { label: "Everyday life", icon: "\u{1F3E0}" },
-  chaos: { label: "Pure chaos", icon: "\u{1F4A5}" },
+  holiday: { en: "Holiday chaos", fr: "Chaos en vacances", icon: "\u{2708}\u{FE0F}" },
+  social: { en: "Friend-group energy", fr: "Entre amis", icon: "\u{1F389}" },
+  food: { en: "Food and drink", fr: "À boire et à manger", icon: "\u{1F355}" },
+  future: { en: "Future headlines", fr: "À la une demain", icon: "\u{1F52E}" },
+  everyday: { en: "Everyday life", fr: "Vie quotidienne", icon: "\u{1F3E0}" },
+  chaos: { en: "Pure chaos", fr: "Chaos total", icon: "\u{1F4A5}" },
 };
 
 const PROMPTS = [
-  { category: "holiday", text: "miss the flight despite arriving early?" },
-  { category: "holiday", text: "forget where the hotel is?" },
-  { category: "holiday", text: "pack far too many clothes?" },
-  { category: "holiday", text: "make friends with a complete stranger?" },
-  { category: "holiday", text: "get sunburned on the first day?" },
-  { category: "holiday", text: "plan the entire trip in a spreadsheet?" },
-  { category: "holiday", text: "lose their passport and find it in their bag?" },
-  { category: "holiday", text: "wake everyone up for an early excursion?" },
-  { category: "holiday", text: "buy the most unnecessary souvenir?" },
-  { category: "holiday", text: "suggest extending the holiday another week?" },
-  { category: "social", text: "become the unofficial group leader?" },
-  { category: "social", text: "start a dance floor when nobody else is dancing?" },
-  { category: "social", text: "reply to the group chat three days late?" },
-  { category: "social", text: "remember everyone's birthday?" },
-  { category: "social", text: "turn a quiet evening into a party?" },
-  { category: "social", text: "laugh at the worst possible moment?" },
-  { category: "social", text: "give surprisingly good life advice?" },
-  { category: "social", text: "win an argument using completely made-up facts?" },
-  { category: "social", text: "be trusted with the group playlist?" },
-  { category: "social", text: "organize the next reunion before this one ends?" },
-  { category: "food", text: "order dessert before the main course?" },
-  { category: "food", text: "eat the same meal every day for a month?" },
-  { category: "food", text: "become a famous chef?" },
-  { category: "food", text: "steal fries from everyone else's plate?" },
-  { category: "food", text: "try the strangest item on the menu?" },
-  { category: "food", text: "burn water while cooking?" },
-  { category: "food", text: "find the best restaurant without checking reviews?" },
-  { category: "food", text: "bring emergency snacks everywhere?" },
-  { category: "food", text: "order food at two in the morning?" },
-  { category: "food", text: "claim they are not hungry and then eat half your meal?" },
-  { category: "future", text: "become famous by accident?" },
-  { category: "future", text: "live in another country?" },
-  { category: "future", text: "retire before everyone else?" },
-  { category: "future", text: "invent something genuinely useful?" },
-  { category: "future", text: "appear on a reality television show?" },
-  { category: "future", text: "write a bestselling book?" },
-  { category: "future", text: "become the mayor of a small town?" },
-  { category: "future", text: "buy a house purely for the swimming pool?" },
-  { category: "future", text: "still be telling the same stories in forty years?" },
-  { category: "future", text: "move to a cabin and disappear from the internet?" },
-  { category: "everyday", text: "sleep through five alarms?" },
-  { category: "everyday", text: "spend an entire day watching one series?" },
-  { category: "everyday", text: "have fifty unread notifications?" },
-  { category: "everyday", text: "keep a plant alive for ten years?" },
-  { category: "everyday", text: "leave their phone in the refrigerator?" },
-  { category: "everyday", text: "clean the house to avoid doing something important?" },
-  { category: "everyday", text: "know a shortcut that actually takes longer?" },
-  { category: "everyday", text: "have the most organized suitcase?" },
-  { category: "everyday", text: "start a new hobby and buy all the equipment immediately?" },
-  { category: "everyday", text: "fall asleep during a loud action movie?" },
-  { category: "chaos", text: "survive longest in a zombie apocalypse?" },
-  { category: "chaos", text: "accidentally join a cult and become its leader?" },
-  { category: "chaos", text: "get banned from a theme park?" },
-  { category: "chaos", text: "talk their way out of being arrested?" },
-  { category: "chaos", text: "adopt an animal without telling anyone?" },
-  { category: "chaos", text: "win a competition they did not know they entered?" },
-  { category: "chaos", text: "send a message to the wrong group chat?" },
-  { category: "chaos", text: "be mistaken for a celebrity?" },
-  { category: "chaos", text: "turn a simple task into a three-hour adventure?" },
-  { category: "chaos", text: "press the mysterious red button?" },
+  { category: "holiday", text: "miss the flight despite arriving early?", fr: "rater le vol malgré une arrivée en avance ?" },
+  { category: "holiday", text: "forget where the hotel is?", fr: "oublier où se trouve l'hôtel ?" },
+  { category: "holiday", text: "pack far too many clothes?", fr: "emporter beaucoup trop de vêtements ?" },
+  { category: "holiday", text: "make friends with a complete stranger?", fr: "se lier d'amitié avec un parfait inconnu ?" },
+  { category: "holiday", text: "get sunburned on the first day?", fr: "prendre un coup de soleil dès le premier jour ?" },
+  { category: "holiday", text: "plan the entire trip in a spreadsheet?", fr: "planifier tout le voyage dans un tableur ?" },
+  { category: "holiday", text: "lose their passport and find it in their bag?", fr: "perdre son passeport puis le retrouver dans son sac ?" },
+  { category: "holiday", text: "wake everyone up for an early excursion?", fr: "réveiller tout le monde pour une excursion matinale ?" },
+  { category: "holiday", text: "buy the most unnecessary souvenir?", fr: "acheter le souvenir le plus inutile ?" },
+  { category: "holiday", text: "suggest extending the holiday another week?", fr: "proposer de prolonger les vacances d'une semaine ?" },
+  { category: "social", text: "become the unofficial group leader?", fr: "devenir le chef officieux du groupe ?" },
+  { category: "social", text: "start a dance floor when nobody else is dancing?", fr: "lancer la piste de danse alors que personne ne danse ?" },
+  { category: "social", text: "reply to the group chat three days late?", fr: "répondre au groupe de discussion trois jours plus tard ?" },
+  { category: "social", text: "remember everyone's birthday?", fr: "se souvenir de l'anniversaire de tout le monde ?" },
+  { category: "social", text: "turn a quiet evening into a party?", fr: "transformer une soirée tranquille en fête ?" },
+  { category: "social", text: "laugh at the worst possible moment?", fr: "rire au pire moment possible ?" },
+  { category: "social", text: "give surprisingly good life advice?", fr: "donner des conseils de vie étonnamment bons ?" },
+  { category: "social", text: "win an argument using completely made-up facts?", fr: "gagner un débat avec des faits complètement inventés ?" },
+  { category: "social", text: "be trusted with the group playlist?", fr: "mériter qu'on lui confie la playlist du groupe ?" },
+  { category: "social", text: "organize the next reunion before this one ends?", fr: "organiser les prochaines retrouvailles avant la fin de celles-ci ?" },
+  { category: "food", text: "order dessert before the main course?", fr: "commander le dessert avant le plat principal ?" },
+  { category: "food", text: "eat the same meal every day for a month?", fr: "manger le même repas tous les jours pendant un mois ?" },
+  { category: "food", text: "become a famous chef?", fr: "devenir un chef célèbre ?" },
+  { category: "food", text: "steal fries from everyone else's plate?", fr: "voler les frites dans l'assiette des autres ?" },
+  { category: "food", text: "try the strangest item on the menu?", fr: "goûter le plat le plus étrange du menu ?" },
+  { category: "food", text: "burn water while cooking?", fr: "réussir à faire brûler de l'eau en cuisine ?" },
+  { category: "food", text: "find the best restaurant without checking reviews?", fr: "trouver le meilleur restaurant sans regarder les avis ?" },
+  { category: "food", text: "bring emergency snacks everywhere?", fr: "emporter partout des snacks de secours ?" },
+  { category: "food", text: "order food at two in the morning?", fr: "commander à manger à deux heures du matin ?" },
+  { category: "food", text: "claim they are not hungry and then eat half your meal?", fr: "dire ne pas avoir faim puis manger la moitié de votre assiette ?" },
+  { category: "future", text: "become famous by accident?", fr: "devenir célèbre par accident ?" },
+  { category: "future", text: "live in another country?", fr: "vivre dans un autre pays ?" },
+  { category: "future", text: "retire before everyone else?", fr: "prendre sa retraite avant tout le monde ?" },
+  { category: "future", text: "invent something genuinely useful?", fr: "inventer quelque chose de vraiment utile ?" },
+  { category: "future", text: "appear on a reality television show?", fr: "participer à une émission de téléréalité ?" },
+  { category: "future", text: "write a bestselling book?", fr: "écrire un best-seller ?" },
+  { category: "future", text: "become the mayor of a small town?", fr: "devenir maire d'une petite ville ?" },
+  { category: "future", text: "buy a house purely for the swimming pool?", fr: "acheter une maison uniquement pour sa piscine ?" },
+  { category: "future", text: "still be telling the same stories in forty years?", fr: "raconter encore les mêmes histoires dans quarante ans ?" },
+  { category: "future", text: "move to a cabin and disappear from the internet?", fr: "partir vivre dans une cabane et disparaître d'internet ?" },
+  { category: "everyday", text: "sleep through five alarms?", fr: "dormir malgré cinq réveils ?" },
+  { category: "everyday", text: "spend an entire day watching one series?", fr: "passer une journée entière à regarder une seule série ?" },
+  { category: "everyday", text: "have fifty unread notifications?", fr: "avoir cinquante notifications non lues ?" },
+  { category: "everyday", text: "keep a plant alive for ten years?", fr: "garder une plante en vie pendant dix ans ?" },
+  { category: "everyday", text: "leave their phone in the refrigerator?", fr: "laisser son téléphone dans le réfrigérateur ?" },
+  { category: "everyday", text: "clean the house to avoid doing something important?", fr: "nettoyer la maison pour éviter une tâche importante ?" },
+  { category: "everyday", text: "know a shortcut that actually takes longer?", fr: "connaître un raccourci qui prend en fait plus de temps ?" },
+  { category: "everyday", text: "have the most organized suitcase?", fr: "avoir la valise la mieux organisée ?" },
+  { category: "everyday", text: "start a new hobby and buy all the equipment immediately?", fr: "commencer un nouveau loisir et acheter immédiatement tout le matériel ?" },
+  { category: "everyday", text: "fall asleep during a loud action movie?", fr: "s'endormir pendant un film d'action bruyant ?" },
+  { category: "chaos", text: "survive longest in a zombie apocalypse?", fr: "survivre le plus longtemps à une apocalypse zombie ?" },
+  { category: "chaos", text: "accidentally join a cult and become its leader?", fr: "rejoindre accidentellement une secte et en devenir le chef ?" },
+  { category: "chaos", text: "get banned from a theme park?", fr: "se faire interdire l'entrée d'un parc d'attractions ?" },
+  { category: "chaos", text: "talk their way out of being arrested?", fr: "réussir à éviter une arrestation en parlant ?" },
+  { category: "chaos", text: "adopt an animal without telling anyone?", fr: "adopter un animal sans prévenir personne ?" },
+  { category: "chaos", text: "win a competition they did not know they entered?", fr: "gagner un concours sans savoir y avoir participé ?" },
+  { category: "chaos", text: "send a message to the wrong group chat?", fr: "envoyer un message au mauvais groupe de discussion ?" },
+  { category: "chaos", text: "be mistaken for a celebrity?", fr: "être pris pour une célébrité ?" },
+  { category: "chaos", text: "turn a simple task into a three-hour adventure?", fr: "transformer une tâche simple en aventure de trois heures ?" },
+  { category: "chaos", text: "press the mysterious red button?", fr: "appuyer sur le mystérieux bouton rouge ?" },
 ];
 
 const setupScreen = document.querySelector("#setup-screen");
@@ -112,6 +228,7 @@ const revealCopy = document.querySelector("#reveal-copy");
 const revealLabel = document.querySelector("#reveal-label");
 const revealName = document.querySelector("#reveal-name");
 const nextButton = document.querySelector("#next-button");
+const nextButtonLabel = document.querySelector("#next-button-label");
 const finalDate = document.querySelector("#final-date");
 const winnerBand = document.querySelector("#winner-band");
 const finalList = document.querySelector("#final-list");
@@ -123,8 +240,11 @@ const historyList = document.querySelector("#history-list");
 const historyEmpty = document.querySelector("#history-empty");
 const closeHistoryButton = document.querySelector("#close-history-button");
 const toast = document.querySelector("#toast");
+const languageButton = document.querySelector("#language-button");
+const pageDescription = document.querySelector("#page-description");
 
 let players = loadRoster();
+let language = loadLanguage();
 let selectedRoundCount = 15;
 let promptDeck = [];
 let gamePrompts = [];
@@ -135,6 +255,37 @@ let votes = [];
 let isRevealed = false;
 let displayedResult = null;
 let toastTimer;
+
+function loadLanguage() {
+  const saved = localStorage.getItem(LANGUAGE_KEY);
+  return saved === "fr" ? "fr" : "en";
+}
+
+function t(key, replacements = {}) {
+  let value = TRANSLATIONS[language][key] || TRANSLATIONS.en[key] || key;
+  for (const [name, replacement] of Object.entries(replacements)) {
+    value = value.replaceAll("{" + name + "}", String(replacement));
+  }
+  return value;
+}
+
+function getLocale() {
+  return language === "fr" ? "fr-FR" : "en-US";
+}
+
+function formatNominations(count) {
+  return t(count === 1 ? "nomination" : "nominations", { count });
+}
+
+function getPromptText(prompt) {
+  return language === "fr" ? prompt.fr : prompt.text;
+}
+
+function getSavedPromptText(vote) {
+  if (language !== "fr") return vote.prompt;
+  if (vote.promptFr) return vote.promptFr;
+  return PROMPTS.find((prompt) => prompt.text === vote.prompt)?.fr || vote.prompt;
+}
 
 function createId(prefix) {
   if (window.crypto && typeof window.crypto.randomUUID === "function") return prefix + "-" + window.crypto.randomUUID();
@@ -240,6 +391,33 @@ function showScreen(screen) {
   window.scrollTo({ top: 0, behavior: "auto" });
 }
 
+function applyLanguage() {
+  document.documentElement.lang = language;
+  document.title = t("pageTitle");
+  pageDescription.content = t("pageDescription");
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    element.textContent = t(element.dataset.i18n);
+  });
+
+  languageButton.textContent = language === "en" ? "FR" : "EN";
+  languageButton.title = t("switchLanguage");
+  languageButton.setAttribute("aria-label", t("switchLanguage"));
+  document.querySelector(".back-link").setAttribute("aria-label", t("backToGames"));
+  historyButton.setAttribute("aria-label", t("pastGames"));
+  closeHistoryButton.title = t("closePastGames");
+  closeHistoryButton.setAttribute("aria-label", t("closePastGames"));
+  document.querySelector(".icon-button--add").title = t("addPlayer");
+  document.querySelector(".icon-button--add").setAttribute("aria-label", t("addPlayer"));
+  document.querySelector(".segment-control").setAttribute("aria-label", t("numberOfPrompts"));
+  playerGrid.setAttribute("aria-label", t("playersLabel"));
+  roster.dataset.empty = t("groupAppears");
+
+  renderRoster();
+  renderHistory();
+  if (!playScreen.hidden && gamePrompts.length) refreshPlayCopy();
+  if (!finalScreen.hidden && displayedResult) renderFinal(displayedResult);
+}
+
 function createRosterPlayer(player) {
   const item = document.createElement("article");
   item.className = "roster-player";
@@ -256,8 +434,8 @@ function createRosterPlayer(player) {
   removeButton.className = "icon-button";
   removeButton.type = "button";
   removeButton.dataset.removePlayer = player.id;
-  removeButton.setAttribute("aria-label", "Remove " + player.name);
-  removeButton.title = "Remove " + player.name;
+  removeButton.setAttribute("aria-label", t("removePlayer", { name: player.name }));
+  removeButton.title = t("removePlayer", { name: player.name });
   removeButton.innerHTML = '<span aria-hidden="true">&times;</span>';
   item.append(image, name, removeButton);
   return item;
@@ -267,24 +445,24 @@ function renderRoster() {
   roster.replaceChildren(...players.map(createRosterPlayer));
   const needed = Math.max(0, 3 - players.length);
   if (needed > 0) {
-    playerRequirement.textContent = "Add " + needed + " more " + (needed === 1 ? "friend" : "friends");
+    playerRequirement.textContent = t(needed === 1 ? "addOneFriend" : "addFriends", { count: needed });
   } else {
-    playerRequirement.textContent = players.length + " players ready";
+    playerRequirement.textContent = t("playersReady", { count: players.length });
   }
   startButton.disabled = players.length < 3;
   playerNameInput.disabled = players.length >= MAX_PLAYERS;
-  playerNameInput.placeholder = players.length >= MAX_PLAYERS ? "Group is full" : "Enter a name";
+  playerNameInput.placeholder = players.length >= MAX_PLAYERS ? t("groupFull") : t("enterName");
 }
 
 function addPlayer(name) {
   const cleanName = name.trim().replace(/\s+/g, " ").slice(0, 18);
   if (!cleanName) return;
   if (players.length >= MAX_PLAYERS) {
-    showToast("The group is already full.");
+    showToast(t("groupAlreadyFull"));
     return;
   }
   if (players.some((player) => player.name.toLowerCase() === cleanName.toLowerCase())) {
-    showToast(cleanName + " is already in the group.");
+    showToast(t("alreadyInGroup", { name: cleanName }));
     return;
   }
   players.push({ id: createId("player"), name: cleanName, colorIndex: players.length % AVATAR_PALETTES.length });
@@ -329,7 +507,7 @@ function setActivePlayer(index, focusCard = false) {
   });
   choiceName.textContent = players[activePlayerIndex].name;
   confirmButton.disabled = false;
-  confirmButton.setAttribute("aria-label", "Confirm " + players[activePlayerIndex].name);
+  confirmButton.setAttribute("aria-label", t("confirmPlayer", { name: players[activePlayerIndex].name }));
   if (focusCard) {
     const activeCard = cards[activePlayerIndex];
     activeCard.focus({ preventScroll: true });
@@ -344,18 +522,32 @@ function setActivePlayer(index, focusCard = false) {
   }
 }
 
-function renderRound() {
+function refreshPlayCopy() {
   const prompt = gamePrompts[currentRoundIndex];
   const category = CATEGORIES[prompt.category];
-  isRevealed = false;
-  roundCount.textContent = "Round " + (currentRoundIndex + 1) + " of " + selectedRoundCount;
-  scoreSummary.textContent = votes.length + " " + (votes.length === 1 ? "nomination" : "nominations");
+  roundCount.textContent = t("roundCount", { current: currentRoundIndex + 1, total: selectedRoundCount });
+  scoreSummary.textContent = formatNominations(votes.length);
   promptIcon.textContent = category.icon;
-  promptCategory.textContent = category.label;
+  promptCategory.textContent = category[language];
   promptTitle.innerHTML = "";
   const prefix = document.createElement("span");
-  prefix.textContent = "Who is most likely to ";
-  promptTitle.append(prefix, document.createTextNode(prompt.text));
+  prefix.textContent = t("mostLikelyPrefix");
+  promptTitle.append(prefix, document.createTextNode(getPromptText(prompt)));
+
+  if (isRevealed) {
+    const player = players[activePlayerIndex];
+    const score = getPlayerScore(player.id);
+    revealLabel.textContent = score === 1 ? t("firstNomination") : t("nominationsTonight", { count: score });
+    nextButtonLabel.textContent = currentRoundIndex === selectedRoundCount - 1 ? t("seeResults") : t("nextPrompt");
+  } else if (players[activePlayerIndex]) {
+    choiceName.textContent = players[activePlayerIndex].name;
+    confirmButton.setAttribute("aria-label", t("confirmPlayer", { name: players[activePlayerIndex].name }));
+  }
+}
+
+function renderRound() {
+  isRevealed = false;
+  refreshPlayCopy();
   playerGrid.replaceChildren(...players.map(createPlayerCard));
   choiceCopy.hidden = false;
   confirmButton.hidden = false;
@@ -399,10 +591,11 @@ function recordVote() {
   votes.push({
     playerId: player.id,
     prompt: prompt.text,
+    promptFr: prompt.fr,
     category: prompt.category,
   });
   isRevealed = true;
-  scoreSummary.textContent = votes.length + " " + (votes.length === 1 ? "nomination" : "nominations");
+  scoreSummary.textContent = formatNominations(votes.length);
   skipButton.disabled = true;
 
   const cards = [...playerGrid.querySelectorAll(".player-card")];
@@ -415,10 +608,10 @@ function recordVote() {
   choiceCopy.hidden = true;
   confirmButton.hidden = true;
   revealCopy.hidden = false;
-  revealLabel.textContent = getPlayerScore(player.id) === 1 ? "First nomination" : getPlayerScore(player.id) + " nominations tonight";
+  revealLabel.textContent = getPlayerScore(player.id) === 1 ? t("firstNomination") : t("nominationsTonight", { count: getPlayerScore(player.id) });
   revealName.textContent = player.name;
   nextButton.hidden = false;
-  nextButton.firstChild.textContent = currentRoundIndex === selectedRoundCount - 1 ? "See results " : "Next prompt ";
+  nextButtonLabel.textContent = currentRoundIndex === selectedRoundCount - 1 ? t("seeResults") : t("nextPrompt");
   nextButton.focus({ preventScroll: true });
 }
 
@@ -461,11 +654,13 @@ function createFinalPlayer(row) {
   const name = document.createElement("strong");
   name.textContent = row.name;
   const moment = document.createElement("p");
-  moment.textContent = row.nominations.length ? "Most likely to " + row.nominations[row.nominations.length - 1].prompt : "Escaped every nomination";
+  moment.textContent = row.nominations.length
+    ? t("mostLikelyMoment", { prompt: getSavedPromptText(row.nominations[row.nominations.length - 1]) })
+    : t("escapedNominations");
   const score = document.createElement("span");
   score.className = "nomination-count";
   score.textContent = String(row.score);
-  score.title = row.score + " nominations";
+  score.title = formatNominations(row.score);
   item.append(image, name, moment, score);
   return item;
 }
@@ -477,7 +672,7 @@ function renderFinal(result) {
   const winners = rows.filter((row) => row.score === highestScore);
   const lead = winners[0];
   const winnerNames = winners.map((winner) => winner.name).join(" & ");
-  finalDate.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: "long", timeStyle: "short" }).format(result.completedAt);
+  finalDate.textContent = new Intl.DateTimeFormat(getLocale(), { dateStyle: "long", timeStyle: "short" }).format(result.completedAt);
 
   winnerBand.replaceChildren();
   if (lead) {
@@ -486,11 +681,11 @@ function renderFinal(result) {
     image.alt = winnerNames;
     const copy = document.createElement("div");
     const label = document.createElement("p");
-    label.textContent = winners.length > 1 ? "Tie at the top" : "Most nominated";
+    label.textContent = winners.length > 1 ? t("tieAtTop") : t("mostNominated");
     const title = document.createElement("h2");
     title.textContent = winnerNames;
     const detail = document.createElement("span");
-    detail.textContent = highestScore + " " + (highestScore === 1 ? "nomination" : "nominations");
+    detail.textContent = formatNominations(highestScore);
     copy.append(label, title, detail);
     winnerBand.append(image, copy);
   }
@@ -514,9 +709,12 @@ function createHistoryItem(result) {
   item.dataset.resultId = result.id;
   const copy = document.createElement("div");
   const title = document.createElement("h3");
-  title.textContent = leaders || "Completed game";
+  title.textContent = leaders || t("completedGame");
   const details = document.createElement("p");
-  details.textContent = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(result.completedAt) + " - " + result.rounds + " prompts";
+  details.textContent =
+    new Intl.DateTimeFormat(getLocale(), { dateStyle: "medium", timeStyle: "short" }).format(result.completedAt) +
+    " - " +
+    t("prompts", { count: result.rounds });
   copy.append(title, details);
   const actions = document.createElement("div");
   actions.className = "history-actions";
@@ -524,13 +722,13 @@ function createHistoryItem(result) {
   viewButton.className = "history-view-button";
   viewButton.type = "button";
   viewButton.dataset.historyAction = "view";
-  viewButton.textContent = "View";
+  viewButton.textContent = t("view");
   const deleteButton = document.createElement("button");
   deleteButton.className = "icon-button";
   deleteButton.type = "button";
   deleteButton.dataset.historyAction = "delete";
-  deleteButton.setAttribute("aria-label", "Delete saved game");
-  deleteButton.title = "Delete saved game";
+  deleteButton.setAttribute("aria-label", t("deleteSavedGame"));
+  deleteButton.title = t("deleteSavedGame");
   deleteButton.innerHTML = '<span aria-hidden="true">&times;</span>';
   actions.append(viewButton, deleteButton);
   item.append(copy, actions);
@@ -546,10 +744,10 @@ function renderHistory() {
 function deleteHistoryResult(id) {
   const history = loadHistory();
   const result = history.find((entry) => entry.id === id);
-  if (!result || !window.confirm("Delete this saved game?")) return;
+  if (!result || !window.confirm(t("deleteConfirmation"))) return;
   localStorage.setItem(HISTORY_KEY, JSON.stringify(history.filter((entry) => entry.id !== id)));
   renderHistory();
-  showToast("Saved game deleted.");
+  showToast(t("savedGameDeleted"));
 }
 
 addPlayerForm.addEventListener("submit", (event) => {
@@ -577,6 +775,8 @@ playerGrid.addEventListener("click", (event) => {
 
 document.addEventListener("keydown", (event) => {
   if (historyDialog.open || playScreen.hidden) return;
+  const focusedControl = event.target.closest("button, input, select, textarea");
+  if (focusedControl && !focusedControl.classList.contains("player-card")) return;
   if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Enter", " "].includes(event.key)) return;
   event.preventDefault();
   if (isRevealed) {
@@ -612,6 +812,11 @@ historyButton.addEventListener("click", () => {
   historyDialog.showModal();
 });
 closeHistoryButton.addEventListener("click", () => historyDialog.close());
+languageButton.addEventListener("click", () => {
+  language = language === "en" ? "fr" : "en";
+  localStorage.setItem(LANGUAGE_KEY, language);
+  applyLanguage();
+});
 
 historyList.addEventListener("click", (event) => {
   const button = event.target.closest("[data-history-action]");
@@ -626,5 +831,4 @@ historyList.addEventListener("click", (event) => {
   }
 });
 
-renderRoster();
-renderHistory();
+applyLanguage();
