@@ -20,9 +20,22 @@ games/
     |-- game.js
     |-- cover.png
     `-- favicon.svg
-`-- most-likely/
+|-- most-likely/
     |-- index.html
     |-- game.css
+    |-- game.js
+    |-- cover.png
+    `-- favicon.svg
+|-- hot-take-duel/
+    |-- index.html
+    |-- game.css
+    |-- game.js
+    |-- cover.png
+    `-- favicon.svg
+`-- mime-express/
+    |-- index.html
+    |-- game.css
+    |-- phases.css
     |-- game.js
     |-- cover.png
     `-- favicon.svg

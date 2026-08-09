@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111716">
+    <title>Mime Express</title>
+    <meta name="description" content="Un jeu de mime bilingue pour TV et mobile.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="game.css">
+    <link rel="stylesheet" href="phases.css">
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="back-link" href="../"><span aria-hidden="true">&larr;</span><span data-i18n="games">Jeux</span></a>
+        <div class="brand"><span class="brand-mark" aria-hidden="true">M</span><span>Mime Express</span></div>
+        <button class="language-button" id="language-button" type="button">EN</button>
+      </header>
+
+      <section class="screen setup-screen" id="setup-screen">
+        <header class="screen-heading"><p data-i18n="setupEyebrow">Configuration des équipes</p><h1 data-i18n="setupTitle">Préparez le face-à-face</h1><span data-i18n="setupSubtitle">Une carte par tour, aucun écran visible pendant le mime</span></header>
+        <div class="setup-tool">
+          <div class="team-inputs">
+            <label><span data-i18n="teamOne">Équipe 1</span><input id="team-one-input" maxlength="16" value="Équipe Soleil"></label>
+            <span class="versus" aria-hidden="true">VS</span>
+            <label><span data-i18n="teamTwo">Équipe 2</span><input id="team-two-input" maxlength="16" value="Équipe Lune"></label>
+          </div>
+          <div class="settings-row">
+            <div class="setting"><span data-i18n="turns">Tours</span><div class="segments" data-setting="turns"><button type="button" data-value="6">6</button><button class="is-active" type="button" data-value="10">10</button><button type="button" data-value="14">14</button></div></div>
+            <div class="setting"><span data-i18n="timer">Chrono</span><div class="segments" data-setting="seconds"><button type="button" data-value="30">30s</button><button class="is-active" type="button" data-value="45">45s</button><button type="button" data-value="60">60s</button></div></div>
+            <button class="button primary start-button" id="start-button" type="button"><span data-i18n="start">Commencer</span><span aria-hidden="true">&rarr;</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen play-screen" id="play-screen" hidden>
+        <div class="scorebar"><div><span id="turn-label">Tour 1 sur 10</span><strong id="active-team-label">Équipe Soleil</strong></div><div class="mini-scores"><span><b id="team-one-score">0</b><small id="team-one-short">Soleil</small></span><span><b id="team-two-score">0</b><small id="team-two-short">Lune</small></span></div></div>
+
+        <section class="ready-stage" id="ready-stage">
+          <span class="stage-icon" aria-hidden="true">&#128064;</span><p data-i18n="privateCard">Carte privée</p><h1 id="ready-title">Équipe Soleil, choisissez votre acteur</h1><span data-i18n="lookAway">Les autres joueurs regardent ailleurs</span>
+        </section>
+
+        <section class="card-stage" id="card-stage" hidden>
+          <div class="mime-card"><span class="card-icon" id="card-icon" aria-hidden="true">&#127916;</span><p id="card-category">Film et télévision</p><h1 id="card-text">Un astronaute</h1></div><span data-i18n="memorize">Mémorisez la carte avant de masquer l'écran</span>
+        </section>
+
+        <section class="acting-stage" id="acting-stage" hidden>
+          <span class="acting-mark" aria-hidden="true">M</span><p data-i18n="cardHidden">Carte masquée</p><h1 id="acting-team">Équipe Soleil</h1><div class="timer-value" id="timer-value">45</div><span data-i18n="actNow">Mimez maintenant</span>
+        </section>
+
+        <section class="turn-result" id="turn-result" hidden><p id="result-eyebrow">Point marqué</p><h1 id="result-title">Équipe Soleil</h1><span id="result-card">Un astronaute</span></section>
+
+        <footer class="action-bar">
+          <button class="button secondary no-point-button" id="no-point-button" type="button" hidden><span aria-hidden="true">&times;</span><span data-i18n="noPoint">Pas trouvé</span></button>
+          <div><span id="state-label">À l'acteur de jouer</span><strong id="state-detail">Gardez la carte secrète</strong></div>
+          <button class="button primary" id="action-button" type="button"><span id="action-label">Révéler la carte</span><span aria-hidden="true">&rarr;</span></button>
+        </footer>
+      </section>
+
+      <section class="screen final-screen" id="final-screen" hidden>
+        <header class="screen-heading"><p data-i18n="finalEyebrow">Fin de partie</p><h1 data-i18n="finalTitle">Résultat des équipes</h1><span data-i18n="finalSubtitle">Le dernier mime a parlé</span></header>
+        <div class="winner" id="winner"></div><div class="team-results" id="team-results"></div>
+        <div class="final-actions"><button class="button secondary" id="settings-button" type="button" data-i18n="settings">Modifier les équipes</button><button class="button primary" id="again-button" type="button"><span data-i18n="playAgain">Rejouer</span><span aria-hidden="true">&#8635;</span></button></div>
+      </section>
+    </main>
+  </body>
+</html>

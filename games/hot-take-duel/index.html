@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#121615">
+    <title>Hot Take Duel</title>
+    <meta name="description" content="Un jeu de débats absurdes pour soirées entre amis.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="game.css">
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a href="../" class="back-link"><span aria-hidden="true">&larr;</span><span data-i18n="games">Jeux</span></a>
+        <div class="brand"><span class="brand-mark" aria-hidden="true">!</span><span>Hot Take Duel</span></div>
+        <button class="language-button" id="language-button" type="button">EN</button>
+      </header>
+
+      <section class="screen setup-screen" id="setup-screen">
+        <header class="screen-heading">
+          <p data-i18n="setupEyebrow">Configuration du débat</p>
+          <h1 data-i18n="setupTitle">Qui va débattre ?</h1>
+          <span id="player-status">Ajoutez au moins 2 joueurs</span>
+        </header>
+
+        <div class="setup-tool">
+          <form class="add-form" id="add-form">
+            <label for="player-input" data-i18n="playerName">Nom du joueur</label>
+            <div><input id="player-input" maxlength="18" autocomplete="off" placeholder="Entrez un nom"><button class="icon-button add-button" type="submit" aria-label="Ajouter">+</button></div>
+          </form>
+          <div class="roster" id="roster" data-empty="Votre groupe apparaîtra ici"></div>
+          <div class="settings-row">
+            <div class="setting"><span data-i18n="rounds">Manches</span><div class="segments" data-setting="rounds"><button type="button" data-value="5">5</button><button class="is-active" type="button" data-value="10">10</button><button type="button" data-value="15">15</button></div></div>
+            <div class="setting"><span data-i18n="timer">Chrono</span><div class="segments" data-setting="seconds"><button type="button" data-value="30">30s</button><button class="is-active" type="button" data-value="45">45s</button><button type="button" data-value="60">60s</button></div></div>
+            <button class="button primary start-button" id="start-button" type="button" disabled><span data-i18n="start">Commencer</span><span aria-hidden="true">&rarr;</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen play-screen" id="play-screen" hidden>
+        <div class="round-bar"><div><span id="round-label">Manche 1 sur 10</span><strong id="score-label">0 point</strong></div><button class="button secondary" id="skip-button" type="button"><span aria-hidden="true">&#8635;</span><span data-i18n="skip">Changer</span></button></div>
+        <section class="topic-stage"><p data-i18n="topicEyebrow">Sujet du duel</p><h1 id="topic-text">Le petit-déjeuner est meilleur le soir.</h1></section>
+        <section class="duel-stage">
+          <button class="duelist duelist-left" id="left-duelist" type="button"><img alt=""><span class="side-badge" data-i18n="agree">POUR</span><strong>Joueur 1</strong></button>
+          <div class="timer-panel"><span id="timer-value">45</span><small data-i18n="seconds">secondes</small></div>
+          <button class="duelist duelist-right" id="right-duelist" type="button"><img alt=""><span class="side-badge" data-i18n="disagree">CONTRE</span><strong>Joueur 2</strong></button>
+        </section>
+        <div class="vote-heading" id="vote-heading" hidden><p data-i18n="voteEyebrow">Vote du groupe</p><h2 data-i18n="chooseWinner">Qui a gagné le débat ?</h2></div>
+        <footer class="action-bar"><div><span id="state-label">Prêts à débattre</span><strong id="action-detail">Défendez votre position</strong></div><button class="button primary" id="action-button" type="button"><span id="action-label">Lancer le chrono</span><span aria-hidden="true">&rarr;</span></button></footer>
+      </section>
+
+      <section class="screen final-screen" id="final-screen" hidden>
+        <header class="screen-heading"><p data-i18n="finalEyebrow">Résultats finaux</p><h1 data-i18n="finalTitle">Champion du débat</h1><span data-i18n="finalSubtitle">Le groupe a tranché</span></header>
+        <div class="winner" id="winner"></div>
+        <div class="leaderboard" id="leaderboard"></div>
+        <div class="final-actions"><button class="button secondary" id="edit-button" type="button" data-i18n="editPlayers">Modifier les joueurs</button><button class="button primary" id="again-button" type="button"><span data-i18n="playAgain">Rejouer</span><span aria-hidden="true">&#8635;</span></button></div>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

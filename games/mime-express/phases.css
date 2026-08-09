@@ -1,0 +1,6 @@
+.ready-stage[hidden],
+.card-stage[hidden],
+.acting-stage[hidden],
+.turn-result[hidden] {
+  display: none;
+}
