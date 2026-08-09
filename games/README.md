@@ -32,10 +32,28 @@ games/
     |-- game.js
     |-- cover.png
     `-- favicon.svg
-`-- mime-express/
+|-- mime-express/
     |-- index.html
     |-- game.css
     |-- phases.css
+    |-- game.js
+    |-- cover.png
+    `-- favicon.svg
+|-- blind-rank/
+    |-- index.html
+    |-- game.css
+    |-- game.js
+    |-- cover.png
+    `-- favicon.svg
+|-- triple-vite/
+    |-- index.html
+    |-- game.css
+    |-- game.js
+    |-- cover.png
+    `-- favicon.svg
+`-- price-is-wrong/
+    |-- index.html
+    |-- game.css
     |-- game.js
     |-- cover.png
     `-- favicon.svg

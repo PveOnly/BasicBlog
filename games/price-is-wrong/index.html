@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111513">
+    <title>The Price Is Wrong</title>
+    <meta name="description" content="Classez des objets et expériences insolites par prix.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="game.css">
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="back-link" href="../"><span aria-hidden="true">&larr;</span><span data-i18n="games">Jeux</span></a>
+        <div class="brand"><span class="brand-mark" aria-hidden="true">€</span><span>The Price Is Wrong</span></div>
+        <button class="language-button" id="language-button" type="button">EN</button>
+      </header>
+
+      <section class="screen setup-screen" id="setup-screen">
+        <header class="screen-heading">
+          <p data-i18n="setupEyebrow">Objets étranges, prix encore plus étranges</p>
+          <h1 data-i18n="setupTitle">Combien ça coûte vraiment ?</h1>
+          <span data-i18n="setupSubtitle">Discutez, validez votre réponse, puis découvrez le vrai prix.</span>
+        </header>
+
+        <div class="mode-picker" id="mode-picker">
+          <button class="mode-option is-active" type="button" data-mode="ladder">
+            <span class="mode-icon" aria-hidden="true">1—5</span>
+            <strong data-i18n="ladderMode">Du moins cher au plus cher</strong>
+            <small data-i18n="ladderHelp">Classez cinq offres sans voir leurs prix</small>
+          </button>
+          <button class="mode-option" type="button" data-mode="guess">
+            <span class="mode-icon" aria-hidden="true">€?</span>
+            <strong data-i18n="guessMode">Devinez le prix</strong>
+            <small data-i18n="guessHelp">Estimez une offre avec le curseur</small>
+          </button>
+        </div>
+
+        <div class="setup-row">
+          <div class="setting">
+            <span data-i18n="rounds">Manches</span>
+            <div class="segments" id="round-options">
+              <button type="button" data-value="3">3</button>
+              <button class="is-active" type="button" data-value="5">5</button>
+              <button type="button" data-value="8">8</button>
+            </div>
+          </div>
+          <p class="reference-note"><span aria-hidden="true">i</span><span data-i18n="referenceNote">Prix de référence arrondis en euros, relevés en août 2026.</span></p>
+          <button class="button primary" id="start-button" type="button"><span data-i18n="start">Commencer</span><span aria-hidden="true">&rarr;</span></button>
+        </div>
+      </section>
+
+      <section class="screen play-screen" id="play-screen" hidden>
+        <div class="round-bar">
+          <div><span id="round-label">Manche 1 sur 5</span><strong id="score-label">0 point</strong></div>
+          <button class="button secondary" id="change-button" type="button"><span aria-hidden="true">&#8635;</span><span data-i18n="change">Changer</span></button>
+        </div>
+
+        <section class="ladder-game" id="ladder-game">
+          <header class="game-heading"><p data-i18n="ladderEyebrow">Construisez votre échelle</p><h1 data-i18n="ladderTitle">Cliquez du moins cher au plus cher</h1><span id="ladder-progress">0 sur 5 placés</span></header>
+          <div class="offer-grid" id="offer-grid"></div>
+          <div class="order-strip" id="order-strip" aria-label="Votre classement"></div>
+        </section>
+
+        <section class="guess-game" id="guess-game" hidden>
+          <article class="guess-offer">
+            <div class="offer-visual offer-visual--large" id="guess-visual"><span id="guess-icon">✈</span><small id="guess-type">Expérience</small></div>
+            <div class="guess-copy"><p id="guess-category">Voyage improbable</p><h1 id="guess-name">Un vol en apesanteur</h1><span id="guess-detail">Une session complète avec plusieurs paraboles.</span></div>
+          </article>
+          <div class="price-control">
+            <p data-i18n="yourEstimate">Votre estimation</p>
+            <output id="guess-output" for="price-slider">1 000 €</output>
+            <input id="price-slider" type="range" min="0" max="10000" step="100" value="1000">
+            <div class="stepper" aria-label="Ajuster le prix">
+              <button type="button" data-step="-10">−−</button><button type="button" data-step="-1">−</button><button type="button" data-step="1">+</button><button type="button" data-step="10">++</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="reveal-panel" id="reveal-panel" hidden>
+          <p data-i18n="answerRevealed">Réponse révélée</p><h1 id="reveal-title">Pas si loin !</h1><span id="reveal-detail">3 positions exactes</span>
+        </section>
+
+        <footer class="action-bar">
+          <button class="button secondary" id="undo-button" type="button"><span aria-hidden="true">&larr;</span><span data-i18n="undo">Annuler</span></button>
+          <div><span id="state-label">Votre réponse</span><strong id="state-detail">Choisissez la première offre</strong></div>
+          <button class="button primary" id="action-button" type="button" disabled><span id="action-label">Valider</span><span aria-hidden="true">&rarr;</span></button>
+        </footer>
+      </section>
+
+      <section class="screen final-screen" id="final-screen" hidden>
+        <header class="screen-heading"><p data-i18n="finalEyebrow">Prix final</p><h1 data-i18n="finalTitle">Votre sens du marché</h1><span id="final-subtitle">5 manches terminées</span></header>
+        <div class="final-score"><span data-i18n="totalScore">Score total</span><strong id="final-score">0</strong><small id="final-verdict">Les prix ne vous font pas peur.</small></div>
+        <div class="recap-list" id="recap-list"></div>
+        <div class="final-actions"><button class="button secondary" id="settings-button" type="button" data-i18n="settings">Modifier les réglages</button><button class="button primary" id="again-button" type="button"><span data-i18n="again">Rejouer</span><span aria-hidden="true">&#8635;</span></button></div>
+      </section>
+    </main>
+  </body>
+</html>

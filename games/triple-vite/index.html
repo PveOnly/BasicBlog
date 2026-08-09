@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#141411">
+    <title>Triple Vite</title>
+    <meta name="description" content="Citez trois réponses avant la fin du chrono.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="game.css">
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="back-link" href="../"><span aria-hidden="true">&larr;</span><span data-i18n="games">Jeux</span></a>
+        <div class="brand"><span class="brand-mark" aria-hidden="true">3</span><span>Triple Vite</span></div>
+        <button class="language-button" id="language-button" type="button">EN</button>
+      </header>
+
+      <section class="screen setup-screen" id="setup-screen">
+        <header class="screen-heading"><p data-i18n="setupEyebrow">Trois réponses, très peu de temps</p><h1 data-i18n="setupTitle">Qui joue ce soir ?</h1><span id="player-status">Ajoutez au moins 2 joueurs</span></header>
+        <div class="setup-tool">
+          <form class="add-form" id="add-form">
+            <label for="player-input" data-i18n="playerName">Nom du joueur</label>
+            <div><input id="player-input" maxlength="18" autocomplete="off" placeholder="Entrez un nom"><button class="icon-button add-button" type="submit" aria-label="Ajouter">+</button></div>
+          </form>
+          <div class="roster" id="roster" data-empty="Votre groupe apparaîtra ici"></div>
+          <div class="settings-row">
+            <div class="setting"><span data-i18n="rounds">Manches</span><div class="segments" data-setting="rounds"><button type="button" data-value="10">10</button><button class="is-active" type="button" data-value="15">15</button><button type="button" data-value="20">20</button></div></div>
+            <div class="setting"><span data-i18n="timer">Chrono</span><div class="segments" data-setting="seconds"><button class="is-active" type="button" data-value="5">5s</button><button type="button" data-value="8">8s</button><button type="button" data-value="10">10s</button></div></div>
+            <button class="button primary start-button" id="start-button" type="button" disabled><span data-i18n="start">Commencer</span><span aria-hidden="true">&rarr;</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen play-screen" id="play-screen" hidden>
+        <div class="round-bar"><div><span id="round-label">Manche 1 sur 15</span><strong id="score-label">0 point</strong></div><button class="button secondary" id="skip-button" type="button"><span aria-hidden="true">&#8635;</span><span data-i18n="skip">Changer</span></button></div>
+
+        <section class="ready-stage" id="ready-stage">
+          <div class="player-orbit"><span class="player-avatar" id="ready-avatar">A</span><i aria-hidden="true">3</i></div>
+          <p data-i18n="nextPlayer">À toi de jouer</p><h1 id="ready-name">Alex</h1><span data-i18n="readyHelp">La question apparaît avec le chrono</span>
+        </section>
+
+        <section class="challenge-stage" id="challenge-stage" hidden>
+          <div class="timer-ring" id="timer-ring"><span id="timer-value">5</span><small data-i18n="seconds">secondes</small></div>
+          <div class="challenge-copy"><p id="category-label">Voyage</p><h1 id="prompt-text">Cite 3 choses à emporter sur une île déserte</h1><strong id="active-name">Alex</strong></div>
+        </section>
+
+        <section class="judge-stage" id="judge-stage" hidden>
+          <p data-i18n="timeUp">Temps écoulé</p><h1 data-i18n="didTheyDoIt">Trois bonnes réponses ?</h1><span id="judge-prompt">Cite 3 choses à emporter sur une île déserte</span>
+          <div class="judge-actions"><button class="button fail" id="fail-button" type="button"><span aria-hidden="true">&times;</span><span data-i18n="no">Non</span></button><button class="button success" id="success-button" type="button"><span aria-hidden="true">&#10003;</span><span data-i18n="yes">Oui</span></button></div>
+        </section>
+
+        <section class="result-stage" id="result-stage" hidden><span class="result-mark" id="result-mark">+1</span><p id="result-label">Point marqué</p><h1 id="result-name">Alex</h1><span id="result-score">1 point au total</span></section>
+
+        <footer class="action-bar" id="action-bar"><div><span id="state-label">Joueur suivant</span><strong id="state-detail">Préparez-vous</strong></div><button class="button primary" id="action-button" type="button"><span id="action-label">Révéler et lancer</span><span aria-hidden="true">&rarr;</span></button></footer>
+      </section>
+
+      <section class="screen final-screen" id="final-screen" hidden>
+        <header class="screen-heading"><p data-i18n="finalEyebrow">Fin du chrono</p><h1 data-i18n="finalTitle">Classement final</h1><span data-i18n="finalSubtitle">Les réponses les plus rapides gagnent</span></header>
+        <div class="winner" id="winner"></div><div class="leaderboard" id="leaderboard"></div>
+        <div class="final-actions"><button class="button secondary" id="edit-button" type="button" data-i18n="editPlayers">Modifier les joueurs</button><button class="button primary" id="again-button" type="button"><span data-i18n="again">Rejouer</span><span aria-hidden="true">&#8635;</span></button></div>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

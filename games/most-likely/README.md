@@ -4,7 +4,7 @@ Most Likely To is a standalone TV party game. It does not use the blog layouts,
 stylesheet, configuration, or post system.
 
 Add 3 to 12 player names, choose a game length, and nominate one player for each
-prompt. The game includes 120 bilingual prompts across six categories. The
+prompt. The game includes 180 bilingual prompts across six categories. The
 roster and completed results are stored locally in the browser. No data is sent
 to a server.
 
