@@ -74,14 +74,42 @@
       </section>
 
       <footer class="action-bar">
-        <div class="progress-copy">
-          <strong id="ranked-count">0 / 0 ranked</strong>
-          <span id="selection-status" aria-live="polite">Choose a card</span>
+        <div class="progress-controls" id="progress-controls">
+          <div class="progress-copy">
+            <strong id="ranked-count">0 / 0 ranked</strong>
+            <span id="selection-status" aria-live="polite">Choose a card</span>
+          </div>
+          <button class="button button--primary" id="finish-button" type="button" disabled>
+            Finish ranking
+            <span aria-hidden="true">&rarr;</span>
+          </button>
         </div>
-        <button class="button button--primary" id="finish-button" type="button" disabled>
-          Finish ranking
-          <span aria-hidden="true">&rarr;</span>
-        </button>
+
+        <div class="move-controls" id="move-controls" hidden>
+          <div class="move-card-copy">
+            <span>Move card</span>
+            <strong id="move-card-name">Card</strong>
+          </div>
+          <div class="tier-targets" role="group" aria-label="Move card to tier">
+            <button class="tier-target tier-target--tray" type="button" data-move-zone="unranked" title="Move to unranked">Tray</button>
+            <button class="tier-target tier-target--s" type="button" data-move-zone="S" title="Move to S tier">S</button>
+            <button class="tier-target tier-target--a" type="button" data-move-zone="A" title="Move to A tier">A</button>
+            <button class="tier-target tier-target--b" type="button" data-move-zone="B" title="Move to B tier">B</button>
+            <button class="tier-target tier-target--c" type="button" data-move-zone="C" title="Move to C tier">C</button>
+            <button class="tier-target tier-target--d" type="button" data-move-zone="D" title="Move to D tier">D</button>
+          </div>
+          <div class="move-actions">
+            <button class="icon-button" id="move-earlier-button" type="button" aria-label="Move earlier in this row" title="Move earlier">
+              <span aria-hidden="true">&larr;</span>
+            </button>
+            <button class="icon-button" id="move-later-button" type="button" aria-label="Move later in this row" title="Move later">
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <button class="icon-button" id="cancel-move-button" type="button" aria-label="Finish moving card" title="Done">
+              <span aria-hidden="true">&times;</span>
+            </button>
+          </div>
+        </div>
       </footer>
 
       <section class="start-screen is-visible" id="start-screen" aria-labelledby="start-title">

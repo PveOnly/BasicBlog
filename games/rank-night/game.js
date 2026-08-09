@@ -354,6 +354,222 @@ const TOPIC_PACKS = [
       ["Toothbrush", "\u{1FAA5}"],
     ]),
   },
+  {
+    id: "drinks",
+    category: "Raise a glass",
+    topic: "Best drink",
+    items: makeItems([
+      ["Water", "\u{1F4A7}"],
+      ["Coffee", "\u{2615}"],
+      ["Tea", "\u{1F375}"],
+      ["Cola", "\u{1F964}"],
+      ["Lemonade", "\u{1F34B}"],
+      ["Orange juice", "\u{1F34A}"],
+      ["Hot chocolate", "\u{1F36B}"],
+      ["Milkshake", "\u{1F95B}"],
+      ["Smoothie", "\u{1F353}"],
+      ["Iced tea", "\u{1F9CA}"],
+      ["Energy drink", "\u{26A1}"],
+      ["Sparkling water", "\u{1FAE7}"],
+      ["Milk", "\u{1F95B}"],
+      ["Coconut water", "\u{1F965}"],
+      ["Bubble tea", "\u{1F9CB}"],
+      ["Root beer", "\u{1F37A}"],
+      ["Apple juice", "\u{1F34E}"],
+      ["Mocktail", "\u{1F378}"],
+      ["Sports drink", "\u{1F3C3}"],
+      ["Ginger ale", "\u{1FADA}"],
+    ]),
+  },
+  {
+    id: "fast-food",
+    category: "Quick bite",
+    topic: "Best fast food",
+    items: makeItems([
+      ["Burger", "\u{1F354}"],
+      ["Pizza", "\u{1F355}"],
+      ["Fries", "\u{1F35F}"],
+      ["Tacos", "\u{1F32E}"],
+      ["Fried chicken", "\u{1F357}"],
+      ["Hot dog", "\u{1F32D}"],
+      ["Burrito", "\u{1F32F}"],
+      ["Kebab", "\u{1F362}"],
+      ["Sushi", "\u{1F363}"],
+      ["Doner", "\u{1F959}"],
+      ["Chicken nuggets", "\u{1F414}"],
+      ["Onion rings", "\u{1F9C5}"],
+      ["Sandwich", "\u{1F96A}"],
+      ["Nachos", "\u{1FAD4}"],
+      ["Ramen", "\u{1F35C}"],
+      ["Fish and chips", "\u{1F41F}"],
+      ["Falafel", "\u{1F9C6}"],
+      ["Quesadilla", "\u{1F9C0}"],
+      ["Pretzel", "\u{1F968}"],
+      ["Ice cream", "\u{1F366}"],
+    ]),
+  },
+  {
+    id: "music-genres",
+    category: "Turn it up",
+    topic: "Best music genre",
+    items: makeItems([
+      ["Pop", "\u{1F3A4}"],
+      ["Rock", "\u{1F3B8}"],
+      ["Hip-hop", "\u{1F3A7}"],
+      ["Jazz", "\u{1F3B7}"],
+      ["Classical", "\u{1F3BB}"],
+      ["Electronic", "\u{1F39B}\u{FE0F}"],
+      ["R&B", "\u{1F3B6}"],
+      ["Country", "\u{1FA95}"],
+      ["Reggae", "\u{1F334}"],
+      ["Metal", "\u{1F918}"],
+      ["Folk", "\u{1FA95}"],
+      ["Blues", "\u{1F3B9}"],
+      ["Disco", "\u{1FAA9}"],
+      ["Funk", "\u{1F57A}"],
+      ["Soul", "\u{2764}\u{FE0F}"],
+      ["Punk", "\u{1F4A5}"],
+      ["Latin", "\u{1FA87}"],
+      ["K-pop", "\u{1F31F}"],
+      ["Indie", "\u{1F3BC}"],
+      ["Soundtracks", "\u{1F3AC}"],
+    ]),
+  },
+  {
+    id: "video-game-genres",
+    category: "Player select",
+    topic: "Best video-game genre",
+    items: makeItems([
+      ["Platformer", "\u{1F3C3}"],
+      ["RPG", "\u{2694}\u{FE0F}"],
+      ["First-person shooter", "\u{1F3AF}"],
+      ["Strategy", "\u{265F}\u{FE0F}"],
+      ["Racing", "\u{1F3CE}\u{FE0F}"],
+      ["Sports", "\u{26BD}"],
+      ["Puzzle", "\u{1F9E9}"],
+      ["Fighting", "\u{1F94A}"],
+      ["Adventure", "\u{1F5FA}\u{FE0F}"],
+      ["Survival", "\u{1F3D5}\u{FE0F}"],
+      ["Horror", "\u{1F47B}"],
+      ["Simulation", "\u{1F3D7}\u{FE0F}"],
+      ["Sandbox", "\u{1F3D6}\u{FE0F}"],
+      ["Rhythm", "\u{1F3B5}"],
+      ["Battle royale", "\u{1FA82}"],
+      ["Roguelike", "\u{1F3B2}"],
+      ["MMO", "\u{1F465}"],
+      ["Stealth", "\u{1F977}"],
+      ["Party", "\u{1F389}"],
+      ["Metroidvania", "\u{1F3F0}"],
+    ]),
+  },
+  {
+    id: "wild-animals",
+    category: "Into the wild",
+    topic: "Best wild animal",
+    items: makeItems([
+      ["Lion", "\u{1F981}"],
+      ["Tiger", "\u{1F405}"],
+      ["Elephant", "\u{1F418}"],
+      ["Giraffe", "\u{1F992}"],
+      ["Gorilla", "\u{1F98D}"],
+      ["Panda", "\u{1F43C}"],
+      ["Wolf", "\u{1F43A}"],
+      ["Fox", "\u{1F98A}"],
+      ["Bear", "\u{1F43B}"],
+      ["Zebra", "\u{1F993}"],
+      ["Rhino", "\u{1F98F}"],
+      ["Hippo", "\u{1F99B}"],
+      ["Crocodile", "\u{1F40A}"],
+      ["Kangaroo", "\u{1F998}"],
+      ["Koala", "\u{1F428}"],
+      ["Eagle", "\u{1F985}"],
+      ["Owl", "\u{1F989}"],
+      ["Penguin", "\u{1F427}"],
+      ["Dolphin", "\u{1F42C}"],
+      ["Shark", "\u{1F988}"],
+    ]),
+  },
+  {
+    id: "weekend-activities",
+    category: "Days off",
+    topic: "Best weekend activity",
+    items: makeItems([
+      ["Sleep in", "\u{1F6CC}"],
+      ["Brunch", "\u{1F95E}"],
+      ["Hiking", "\u{1F97E}"],
+      ["Gaming", "\u{1F3AE}"],
+      ["Movie marathon", "\u{1F3AC}"],
+      ["Reading", "\u{1F4DA}"],
+      ["Cooking", "\u{1F9D1}\u{200D}\u{1F373}"],
+      ["Road trip", "\u{1F697}"],
+      ["Beach day", "\u{1F3D6}\u{FE0F}"],
+      ["Party", "\u{1F389}"],
+      ["Shopping", "\u{1F6CD}\u{FE0F}"],
+      ["Playing sport", "\u{26BD}"],
+      ["Museum", "\u{1F3DB}\u{FE0F}"],
+      ["Concert", "\u{1F3B5}"],
+      ["Gardening", "\u{1FAB4}"],
+      ["Picnic", "\u{1F9FA}"],
+      ["Cycling", "\u{1F6B2}"],
+      ["Spa day", "\u{1F9D6}"],
+      ["DIY project", "\u{1F6E0}\u{FE0F}"],
+      ["Seeing friends", "\u{1F91D}"],
+    ]),
+  },
+  {
+    id: "school-subjects",
+    category: "Back to class",
+    topic: "Best school subject",
+    items: makeItems([
+      ["Mathematics", "\u{1F522}"],
+      ["History", "\u{1F3DB}\u{FE0F}"],
+      ["General science", "\u{1F52C}"],
+      ["Geography", "\u{1F30D}"],
+      ["Art", "\u{1F3A8}"],
+      ["Music", "\u{1F3B5}"],
+      ["Physical education", "\u{1F3C3}"],
+      ["Literature", "\u{1F4D6}"],
+      ["Languages", "\u{1F5E3}\u{FE0F}"],
+      ["Computer science", "\u{1F4BB}"],
+      ["Biology", "\u{1F9EC}"],
+      ["Chemistry", "\u{2697}\u{FE0F}"],
+      ["Physics", "\u{269B}\u{FE0F}"],
+      ["Economics", "\u{1F4C8}"],
+      ["Philosophy", "\u{1F914}"],
+      ["Drama", "\u{1F3AD}"],
+      ["Design", "\u{1F4D0}"],
+      ["Cooking", "\u{1F373}"],
+      ["Astronomy", "\u{1F52D}"],
+      ["Civics", "\u{2696}\u{FE0F}"],
+    ]),
+  },
+  {
+    id: "vehicles",
+    category: "Pick your ride",
+    topic: "Best way to travel",
+    items: makeItems([
+      ["Sports car", "\u{1F3CE}\u{FE0F}"],
+      ["Motorcycle", "\u{1F3CD}\u{FE0F}"],
+      ["Bicycle", "\u{1F6B2}"],
+      ["Train", "\u{1F686}"],
+      ["Airplane", "\u{2708}\u{FE0F}"],
+      ["Helicopter", "\u{1F681}"],
+      ["Boat", "\u{26F5}"],
+      ["Subway", "\u{1F687}"],
+      ["Bus", "\u{1F68C}"],
+      ["Electric scooter", "\u{1F6F4}"],
+      ["Camper van", "\u{1F699}"],
+      ["Truck", "\u{1F69A}"],
+      ["Skateboard", "\u{1F6F9}"],
+      ["Hot-air balloon", "\u{1F388}"],
+      ["Spaceship", "\u{1F680}"],
+      ["Jet ski", "\u{1F6A4}"],
+      ["Snowmobile", "\u{1F6F7}"],
+      ["Cable car", "\u{1F6A0}"],
+      ["Segway", "\u{1F9CD}"],
+      ["Horse carriage", "\u{1F40E}"],
+    ]),
+  },
 ];
 
 const startScreen = document.querySelector("#start-screen");
@@ -378,6 +594,14 @@ const historyDialog = document.querySelector("#history-dialog");
 const historyList = document.querySelector("#history-list");
 const historyEmpty = document.querySelector("#history-empty");
 const toast = document.querySelector("#toast");
+const gameShell = document.querySelector(".game-shell");
+const progressControls = document.querySelector("#progress-controls");
+const moveControls = document.querySelector("#move-controls");
+const moveCardName = document.querySelector("#move-card-name");
+const moveEarlierButton = document.querySelector("#move-earlier-button");
+const moveLaterButton = document.querySelector("#move-later-button");
+const cancelMoveButton = document.querySelector("#cancel-move-button");
+const tierTargetButtons = [...document.querySelectorAll("[data-move-zone]")];
 
 const zones = [...document.querySelectorAll(".drop-zone")];
 let currentPack = null;
@@ -484,16 +708,46 @@ function setFocusedCard(card) {
   }
 }
 
+function updateMoveControls() {
+  if (!selectedCard) return;
+  const currentZone = selectedCard.parentElement.dataset.zone;
+  moveCardName.textContent = selectedCard.dataset.itemName;
+  moveEarlierButton.disabled = !selectedCard.previousElementSibling;
+  moveLaterButton.disabled = !selectedCard.nextElementSibling;
+
+  for (const button of tierTargetButtons) {
+    const isCurrent = button.dataset.moveZone === currentZone;
+    button.classList.toggle("is-current", isCurrent);
+    button.setAttribute("aria-pressed", String(isCurrent));
+  }
+}
+
 function setSelectedCard(card) {
   if (selectedCard) {
     selectedCard.classList.remove("is-selected");
     selectedCard.setAttribute("aria-pressed", "false");
   }
+
+  for (const candidate of getAllCards()) {
+    candidate.classList.remove("is-placement-target");
+    candidate.removeAttribute("title");
+  }
+
   selectedCard = card || null;
+  gameShell.classList.toggle("has-selection", Boolean(selectedCard));
+  progressControls.hidden = Boolean(selectedCard);
+  moveControls.hidden = !selectedCard;
+
   if (selectedCard) {
     selectedCard.classList.add("is-selected");
     selectedCard.setAttribute("aria-pressed", "true");
     selectionStatus.textContent = "Selected " + selectedCard.dataset.itemName;
+    for (const candidate of getAllCards()) {
+      if (candidate === selectedCard) continue;
+      candidate.classList.add("is-placement-target");
+      candidate.title = "Place " + selectedCard.dataset.itemName + " before " + candidate.dataset.itemName;
+    }
+    updateMoveControls();
   } else {
     selectionStatus.textContent = currentPack ? "Choose a card" : "Generate a topic";
   }
@@ -511,9 +765,22 @@ function updateProgress() {
     const zone = selectedCard.parentElement.dataset.zone;
     selectionStatus.textContent =
       "Selected " + selectedCard.dataset.itemName + (zone === "unranked" ? "" : " - Tier " + zone);
+    updateMoveControls();
   } else {
     selectionStatus.textContent = currentPack ? "Choose a card" : "Generate a topic";
   }
+}
+
+function moveSelectedToZone(zoneName) {
+  if (!selectedCard) return;
+  const card = selectedCard;
+  const targetZone = document.querySelector('[data-zone="' + zoneName + '"]');
+  if (!targetZone) return;
+  targetZone.append(card);
+  setFocusedCard(card);
+  setSelectedCard(null);
+  updateProgress();
+  showToast(card.dataset.itemName + (zoneName === "unranked" ? " moved to the tray." : " moved to Tier " + zoneName + "."));
 }
 
 function moveSelectedVertical(direction) {
@@ -536,6 +803,7 @@ function moveSelectedHorizontal(direction) {
     selectedCard.parentElement.insertBefore(sibling, selectedCard);
   }
   setFocusedCard(selectedCard);
+  updateProgress();
 }
 
 function cycleFocus(direction) {
@@ -704,6 +972,16 @@ function showToast(message) {
 document.addEventListener("click", (event) => {
   const card = event.target.closest(".rank-card");
   if (card) {
+    if (selectedCard && selectedCard !== card) {
+      const movedCard = selectedCard;
+      const targetName = card.dataset.itemName;
+      card.parentElement.insertBefore(movedCard, card);
+      setFocusedCard(movedCard);
+      setSelectedCard(null);
+      updateProgress();
+      showToast(movedCard.dataset.itemName + " placed before " + targetName + ".");
+      return;
+    }
     setFocusedCard(card);
     setSelectedCard(selectedCard === card ? null : card);
     updateProgress();
@@ -712,10 +990,7 @@ document.addEventListener("click", (event) => {
 
   const zone = event.target.closest(".drop-zone");
   if (zone && selectedCard) {
-    zone.append(selectedCard);
-    setFocusedCard(selectedCard);
-    setSelectedCard(null);
-    updateProgress();
+    moveSelectedToZone(zone.dataset.zone);
   }
 });
 
@@ -777,6 +1052,15 @@ nextTopicButton.addEventListener("click", () => {
 historyButton.addEventListener("click", showHistory);
 startHistoryButton.addEventListener("click", showHistory);
 document.querySelector("#close-history-button").addEventListener("click", () => historyDialog.close());
+for (const button of tierTargetButtons) {
+  button.addEventListener("click", () => moveSelectedToZone(button.dataset.moveZone));
+}
+moveEarlierButton.addEventListener("click", () => moveSelectedHorizontal(-1));
+moveLaterButton.addEventListener("click", () => moveSelectedHorizontal(1));
+cancelMoveButton.addEventListener("click", () => {
+  setSelectedCard(null);
+  updateProgress();
+});
 
 historyList.addEventListener("click", (event) => {
   const button = event.target.closest("[data-history-action]");

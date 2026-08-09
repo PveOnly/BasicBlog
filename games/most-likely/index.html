@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#111716">
+    <title>Most Likely To</title>
+    <meta name="description" content="A TV-friendly party game for finding out who is most likely to do almost anything.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="game.css">
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="game-header">
+        <a class="back-link" href="../" aria-label="Back to all games">
+          <span aria-hidden="true">&larr;</span>
+          <span>Games</span>
+        </a>
+        <div class="game-name">
+          <span class="game-name__mark" aria-hidden="true">?</span>
+          <span>Most Likely To</span>
+        </div>
+        <button class="header-button" id="history-button" type="button">
+          <span aria-hidden="true">&#9776;</span>
+          <span>Past games</span>
+        </button>
+      </header>
+
+      <section class="screen setup-screen is-active" id="setup-screen" aria-labelledby="setup-title">
+        <div class="setup-heading">
+          <p>Party setup</p>
+          <h1 id="setup-title">Who is playing?</h1>
+          <span id="player-requirement">Add at least 3 friends</span>
+        </div>
+
+        <div class="setup-workspace">
+          <form class="add-player-form" id="add-player-form">
+            <label for="player-name">Player name</label>
+            <div class="add-player-row">
+              <input id="player-name" name="player-name" type="text" maxlength="18" autocomplete="off" placeholder="Enter a name">
+              <button class="icon-button icon-button--add" type="submit" aria-label="Add player" title="Add player">
+                <span aria-hidden="true">+</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="roster" id="roster" aria-live="polite"></div>
+
+          <div class="setup-options">
+            <div>
+              <span class="option-label">Number of prompts</span>
+              <div class="segment-control" role="group" aria-label="Number of prompts">
+                <button type="button" data-round-count="10">10</button>
+                <button class="is-active" type="button" data-round-count="15">15</button>
+                <button type="button" data-round-count="20">20</button>
+              </div>
+            </div>
+            <button class="button button--primary button--start" id="start-button" type="button" disabled>
+              Start game
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen play-screen" id="play-screen" aria-labelledby="prompt-title" hidden>
+        <div class="round-bar">
+          <div>
+            <span id="round-count">Round 1 of 15</span>
+            <strong id="score-summary">0 nominations</strong>
+          </div>
+          <button class="button button--secondary" id="skip-button" type="button">
+            <span aria-hidden="true">&#8635;</span>
+            Skip
+          </button>
+        </div>
+
+        <section class="prompt-stage">
+          <span class="prompt-icon" id="prompt-icon" aria-hidden="true">?</span>
+          <p id="prompt-category">Holiday chaos</p>
+          <h1 id="prompt-title"><span>Who is most likely to</span> miss the flight?</h1>
+        </section>
+
+        <section class="player-section" aria-label="Choose a player">
+          <div class="player-grid" id="player-grid" role="listbox" aria-label="Players"></div>
+        </section>
+
+        <footer class="game-action-bar">
+          <div class="choice-copy" id="choice-copy">
+            <span>Current choice</span>
+            <strong id="choice-name">Choose someone</strong>
+          </div>
+          <button class="button button--primary" id="confirm-button" type="button" disabled>
+            Confirm choice
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+          <div class="reveal-copy" id="reveal-copy" hidden>
+            <span id="reveal-label">The group chose</span>
+            <strong id="reveal-name">Player</strong>
+          </div>
+          <button class="button button--primary" id="next-button" type="button" hidden>
+            Next prompt
+            <span aria-hidden="true">&rarr;</span>
+          </button>
+        </footer>
+      </section>
+
+      <section class="screen final-screen" id="final-screen" aria-labelledby="final-title" hidden>
+        <div class="final-heading">
+          <p>Final results</p>
+          <h1 id="final-title">Holiday superlatives</h1>
+          <span id="final-date">Game complete</span>
+        </div>
+        <div class="winner-band" id="winner-band"></div>
+        <div class="final-list" id="final-list"></div>
+        <div class="final-actions">
+          <button class="button button--secondary" id="edit-players-button" type="button">Edit players</button>
+          <button class="button button--primary" id="play-again-button" type="button">
+            Play again
+            <span aria-hidden="true">&#8635;</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="history-dialog" id="history-dialog">
+      <div class="dialog-shell">
+        <div class="dialog-heading">
+          <div>
+            <p>Saved on this device</p>
+            <h2>Past games</h2>
+          </div>
+          <button class="icon-button" id="close-history-button" type="button" aria-label="Close past games" title="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="history-list" id="history-list"></div>
+        <p class="history-empty" id="history-empty">No completed games yet.</p>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

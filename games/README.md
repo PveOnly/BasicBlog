@@ -14,7 +14,13 @@ games/
     |-- game.js
     |-- cover.png
     `-- favicon.svg
-`-- rank-night/
+|-- rank-night/
+    |-- index.html
+    |-- game.css
+    |-- game.js
+    |-- cover.png
+    `-- favicon.svg
+`-- most-likely/
     |-- index.html
     |-- game.css
     |-- game.js
