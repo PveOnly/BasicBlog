@@ -71,6 +71,16 @@ const ITEMS = [
   { id:"robot-dog", type:"product", icon:"◆", color:"#6d674e", fr:"Un chien robot industriel", en:"An industrial robot dog", detailFr:"Robot quadrupède programmable pour entreprises.", detailEn:"A programmable quadruped robot for businesses.", price:110000 },
   { id:"submarine", type:"product", icon:"◖", color:"#3f6976", fr:"Un sous-marin personnel biplace", en:"A two-person personal submarine", detailFr:"Un véritable submersible privé avec bras extérieur.", detailEn:"A private submersible with an external arm.", price:2300000 },
   { id:"spaceflight", type:"experience", icon:"🚀", color:"#4f5474", fr:"Un billet pour un vol spatial suborbital", en:"A suborbital spaceflight ticket", detailFr:"Quelques minutes d'apesanteur au-dessus de l'atmosphère.", detailEn:"A few minutes of weightlessness above the atmosphere.", price:450000 }
+  ,{ id:"heated-slippers", type:"product", icon:"♨", color:"#8a5f50", fr:"Des chaussons chauffants USB", en:"USB heated slippers", detailFr:"Des chaussons rembourrés alimentés par USB.", detailEn:"Padded slippers powered through USB.", price:55 }
+  ,{ id:"indoor-skydive", type:"experience", icon:"↟", color:"#4f7891", fr:"Une session de chute libre en soufflerie", en:"An indoor skydiving session", detailFr:"Deux vols dans un tunnel à vent vertical.", detailEn:"Two flights in a vertical wind tunnel.", price:85 }
+  ,{ id:"perfume-workshop", type:"experience", icon:"✿", color:"#8c5f78", fr:"Créer son parfum sur mesure", en:"Create a custom perfume", detailFr:"Un atelier guidé avec un flacon personnalisé.", detailEn:"A guided workshop with a personalized bottle.", price:180 }
+  ,{ id:"pocket-projector", type:"product", icon:"▣", color:"#596b80", fr:"Un vidéoprojecteur de poche", en:"A pocket projector", detailFr:"Un projecteur compact sur batterie pour les voyages.", detailEn:"A battery-powered compact projector for travel.", price:320 }
+  ,{ id:"treehouse-weekend", type:"experience", icon:"♣", color:"#55704d", fr:"Un week-end dans une cabane perchée", en:"A weekend in a treehouse", detailFr:"Deux nuits dans une cabane avec petit-déjeuner.", detailEn:"Two nights in a treehouse with breakfast.", price:720 }
+  ,{ id:"volcano-flight", type:"experience", icon:"▲", color:"#8b5144", fr:"Survoler un volcan en hélicoptère", en:"A helicopter flight over a volcano", detailFr:"Un vol panoramique au-dessus d'un site volcanique.", detailEn:"A scenic flight above a volcanic site.", price:1500 }
+  ,{ id:"arcade-cabinet", type:"product", icon:"▤", color:"#675582", fr:"Une borne d'arcade personnalisée", en:"A custom arcade cabinet", detailFr:"Une borne complète décorée selon votre choix.", detailEn:"A full-size cabinet with custom artwork.", price:1800 }
+  ,{ id:"large-3d-printer", type:"product", icon:"⬡", color:"#58746f", fr:"Une imprimante 3D grand format", en:"A large-format 3D printer", detailFr:"Une machine semi-professionnelle pour de grandes pièces.", detailEn:"A semi-professional machine for large parts.", price:6000 }
+  ,{ id:"deep-sea-expedition", type:"experience", icon:"▼", color:"#3f6278", fr:"Une expédition en submersible profond", en:"A deep-sea submersible expedition", detailFr:"Une plongée accompagnée à plusieurs centaines de mètres.", detailEn:"A guided dive several hundred meters below the surface.", price:35000 }
+  ,{ id:"moon-meteorite", type:"product", icon:"☾", color:"#716d77", fr:"Un fragment certifié de météorite lunaire", en:"A certified lunar meteorite fragment", detailFr:"Un fragment rare accompagné d'un certificat scientifique.", detailEn:"A rare fragment supplied with scientific certification.", price:50000 }
 ];
 
 const LADDER_PACKS = [
@@ -84,6 +94,11 @@ const LADDER_PACKS = [
   ["star-name","lego-eiffel","robot-mower","antarctica","spaceflight"],
   ["banana-phone","balloon","gold-brush","massage-chair","everest"],
   ["ostrich-pillow","ice-hotel","castle-night","robot-dog","submarine"]
+  ,["heated-slippers","indoor-skydive","pocket-projector","treehouse-weekend","arcade-cabinet"]
+  ,["self-mug","perfume-workshop","treehouse-weekend","large-3d-printer","deep-sea-expedition"]
+  ,["star-name","indoor-skydive","volcano-flight","large-3d-printer","moon-meteorite"]
+  ,["heated-slippers","pocket-projector","arcade-cabinet","deep-sea-expedition","spaceflight"]
+  ,["perfume-workshop","treehouse-weekend","volcano-flight","moon-meteorite","submarine"]
 ];
 
 const setupScreen = document.querySelector("#setup-screen");
