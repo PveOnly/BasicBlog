@@ -57,6 +57,12 @@ games/
     |-- game.js
     |-- cover.png
     `-- favicon.svg
+`-- le-panel/
+    |-- index.html
+    |-- game.css
+    |-- game.js
+    |-- cover.png
+    `-- favicon.svg
 ```
 
 ## Add Another Game

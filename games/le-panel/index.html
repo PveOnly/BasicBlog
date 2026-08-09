@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#102029">
+    <title>Le Panel</title>
+    <meta name="description" content="Devinez les réponses les plus citées par le panel.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="game.css">
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="back-link" href="../"><span aria-hidden="true">&larr;</span><span data-i18n="games">Jeux</span></a>
+        <div class="brand"><span class="brand-mark" aria-hidden="true">100</span><span>Le Panel</span></div>
+        <button class="language-button" id="language-button" type="button">EN</button>
+      </header>
+
+      <section class="screen setup-screen" id="setup-screen">
+        <header class="screen-heading"><p data-i18n="setupEyebrow">Le panel de 100 personnes</p><h1 data-i18n="setupTitle">Que répondrait le public ?</h1><span data-i18n="setupSubtitle">Deux équipes, une banque de points, et les réponses les plus populaires.</span></header>
+        <div class="setup-tool">
+          <div class="team-inputs"><label><span data-i18n="teamOne">Équipe 1</span><input id="team-one-input" maxlength="16" value="Équipe Soleil"></label><span class="versus" aria-hidden="true">VS</span><label><span data-i18n="teamTwo">Équipe 2</span><input id="team-two-input" maxlength="16" value="Équipe Lune"></label></div>
+          <div class="settings-row"><div class="setting"><span data-i18n="rounds">Manches</span><div class="segments" id="round-options"><button type="button" data-value="5">5</button><button class="is-active" type="button" data-value="8">8</button><button type="button" data-value="10">10</button></div></div><button class="button primary" id="start-button" type="button"><span data-i18n="start">Commencer</span><span aria-hidden="true">&rarr;</span></button></div>
+        </div>
+      </section>
+
+      <section class="screen play-screen" id="play-screen" hidden>
+        <div class="scorebar"><div><span id="round-label">Manche 1 sur 8</span><strong id="bank-label">Banque : 0 points</strong></div><div class="team-scores"><span><b id="team-one-score">0</b><small id="team-one-short">Soleil</small></span><span><b id="team-two-score">0</b><small id="team-two-short">Lune</small></span></div></div>
+        <section class="question-stage"><p data-i18n="panelQuestion">Question au panel</p><h1 id="question-text">Qu'emmenez-vous toujours avec vous à la plage ?</h1><span data-i18n="panelNote">Panel de jeu · 100 réponses</span></section>
+        <section class="buzz-stage" id="buzz-stage"><p data-i18n="faceOff">Face-à-face</p><h2 data-i18n="whoBuzzed">Quelle équipe buzze ?</h2><div class="buzz-buttons"><button class="buzz-button sun" data-team="0" type="button"><span id="buzz-one">Équipe Soleil</span><b data-i18n="buzz">Buzzer</b></button><button class="buzz-button moon" data-team="1" type="button"><span id="buzz-two">Équipe Lune</span><b data-i18n="buzz">Buzzer</b></button></div></section>
+        <section class="board-stage" id="board-stage" hidden><div class="answer-board" id="answer-board"></div><div class="strike-row" aria-label="Erreurs"><span data-i18n="strikes">Erreurs</span><div id="strikes"></div></div></section>
+        <section class="steal-stage" id="steal-stage" hidden><p data-i18n="stealEyebrow">Tentative de vol</p><h2 id="steal-title">Équipe Lune peut voler la banque</h2><span data-i18n="stealHelp">Une seule réponse pour tout emporter</span></section>
+        <section class="round-result" id="round-result" hidden><span id="result-mark">+0</span><p id="result-label">Banque remportée</p><h2 id="result-title">Équipe Soleil</h2><small id="result-detail">0 points ajoutés</small></section>
+        <footer class="action-bar"><div><span id="state-label">En attente du buzzer</span><strong id="state-detail">Choisissez l'équipe la plus rapide</strong></div><form class="answer-form" id="answer-form" hidden><input id="answer-input" maxlength="42" autocomplete="off" placeholder="Votre réponse"><button class="button primary" type="submit"><span data-i18n="validate">Valider</span></button></form><button class="button primary" id="action-button" type="button" hidden><span id="action-label">Manche suivante</span><span aria-hidden="true">&rarr;</span></button></footer>
+      </section>
+
+      <section class="screen final-screen" id="final-screen" hidden><header class="screen-heading"><p data-i18n="finalEyebrow">Le panel a parlé</p><h1 data-i18n="finalTitle">Résultat des équipes</h1><span data-i18n="finalSubtitle">La famille la plus proche du panel gagne</span></header><div class="winner" id="winner"></div><div class="team-results" id="team-results"></div><div class="final-actions"><button class="button secondary" id="settings-button" type="button" data-i18n="settings">Modifier les équipes</button><button class="button primary" id="again-button" type="button"><span data-i18n="again">Rejouer</span><span aria-hidden="true">&#8635;</span></button></div></section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
