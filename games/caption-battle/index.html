@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#17151b" />
+    <title>Caption Battle</title>
+    <meta
+      name="description"
+      content="Inventez les meilleures légendes pour des images absurdes."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="game.css" />
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a href="../" class="back-link"
+          ><span>&larr;</span><span data-i18n="games">Jeux</span></a
+        >
+        <div class="brand">
+          <span class="brand-mark">“ ”</span><span>Caption Battle</span>
+        </div>
+        <div class="header-actions">
+          <button
+          id="history-button"
+          title="Saved winners"
+            class="header-button"
+            type="button"
+            data-i18n="saved"
+          >
+            Gagnants</button
+          ><button id="language-button" class="language-button">EN</button>
+        </div>
+      </header>
+      <section id="setup-screen" class="screen setup-screen">
+        <header class="screen-heading">
+          <p data-i18n="eyebrow">Une image, aucune bonne explication</p>
+          <h1 data-i18n="setupTitle">Qui écrit ce soir ?</h1>
+          <span id="player-status">Ajoutez au moins 3 joueurs</span>
+        </header>
+        <div class="setup-tool">
+          <form id="add-form" class="add-form">
+            <label for="player-input" data-i18n="playerName"
+              >Nom du joueur</label
+            >
+            <div>
+              <input id="player-input" maxlength="18" /><button
+                class="add-button"
+              >
+                +
+              </button>
+            </div>
+          </form>
+          <div id="roster" class="roster"></div>
+          <div class="settings-row">
+            <div class="setting">
+              <span data-i18n="rounds">Images</span>
+              <div id="round-options" class="segments">
+                <button data-value="3">3</button
+                ><button class="is-active" data-value="5">5</button
+                ><button data-value="8">8</button>
+              </div>
+            </div>
+            <button id="start-button" class="button primary" disabled>
+              <span data-i18n="start">Commencer</span><span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="play-screen" class="screen play-screen" hidden>
+        <div class="round-bar">
+          <div>
+            <span id="round-label">Image 1 sur 5</span
+            ><strong id="phase-label">Légende 1 sur 4</strong>
+          </div>
+          <button id="change-button" class="button secondary">
+            <span>&#8635;</span><span data-i18n="change">Changer d'image</span>
+          </button>
+        </div>
+        <div class="battle-layout">
+          <div id="scene" class="scene" role="img"></div>
+          <section id="write-stage" class="write-stage">
+            <p data-i18n="yourCaption">Votre légende</p>
+            <h1 id="writer-name">Alice</h1>
+            <form id="caption-form">
+              <input
+                id="caption-input"
+                maxlength="80"
+                autocomplete="off"
+              /><button class="button primary" data-i18n="submit">
+                Valider
+              </button>
+            </form>
+            <span data-i18n="sayAloud"
+              >Le joueur peut la dicter à la personne qui tient
+              l'appareil.</span
+            >
+          </section>
+          <section id="vote-stage" class="vote-stage" hidden>
+            <p data-i18n="groupVote">Vote du groupe</p>
+            <h1 data-i18n="pickBest">Choisissez la meilleure légende</h1>
+            <div id="caption-list" class="caption-list"></div>
+          </section>
+          <section id="result-stage" class="result-stage" hidden>
+            <p data-i18n="winner">Légende gagnante</p>
+            <blockquote id="winning-caption"></blockquote>
+            <strong id="winning-author"></strong
+            ><span data-i18n="savedLocally"
+              >Enregistrée avec l'image dans ce navigateur</span
+            >
+          </section>
+        </div>
+        <footer class="action-bar">
+          <div>
+            <span id="state-label">À toi d'écrire</span
+            ><strong id="state-detail">80 caractères maximum</strong>
+          </div>
+          <button id="next-button" class="button primary" hidden>
+            <span id="next-label">Image suivante</span><span>&rarr;</span>
+          </button>
+        </footer>
+      </section>
+      <section id="final-screen" class="screen final-screen" hidden>
+        <header class="screen-heading">
+          <p data-i18n="finalEyebrow">Bataille terminée</p>
+          <h1 data-i18n="finalTitle">Les meilleures légendes</h1>
+          <span id="final-summary"></span>
+        </header>
+        <div id="final-list" class="final-list"></div>
+        <div class="final-actions">
+          <button
+            id="settings-button"
+            class="button secondary"
+            data-i18n="settings"
+          >
+            Modifier les joueurs</button
+          ><button id="again-button" class="button primary" data-i18n="again">
+            Rejouer
+          </button>
+        </div>
+      </section>
+    </main>
+    <dialog id="history-dialog">
+      <header>
+        <div>
+          <p data-i18n="savedOnDevice">Enregistrées sur cet appareil</p>
+          <h2 data-i18n="savedWinners">Légendes gagnantes</h2>
+        </div>
+        <button id="close-history">×</button>
+      </header>
+      <div id="history-list" class="history-list"></div>
+    </dialog>
+    <div id="toast" class="toast"></div>
+  </body>
+</html>

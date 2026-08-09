@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#171512">
+  <title>Secret Rule</title>
+  <meta name="description" content="Trouvez la règle secrète en proposant et en classant des cartes illustrées.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="game.js"></script>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <a href="../" class="back-link"><span>&larr;</span><span data-i18n="games">Jeux</span></a>
+    <div class="brand"><span class="brand-mark">?</span><span>Secret Rule</span></div>
+    <button id="language-button" class="language-button" type="button">EN</button>
+  </header>
+
+  <section id="setup-screen" class="screen setup-screen">
+    <header class="screen-heading">
+      <p data-i18n="eyebrow">Observez, testez, déduisez</p>
+      <h1 data-i18n="setupTitle">Qui cherche la règle ?</h1>
+      <span id="player-status">Ajoutez au moins 3 joueurs</span>
+    </header>
+    <div class="setup-tool">
+      <form id="add-form" class="add-form">
+        <label for="player-input" data-i18n="playerName">Nom du joueur</label>
+        <div><input id="player-input" maxlength="18" autocomplete="off"><button class="add-button" type="submit">+</button></div>
+      </form>
+      <div id="roster" class="roster"></div>
+      <div class="settings-row">
+        <div class="setting"><span data-i18n="rounds">Manches</span><div id="round-options" class="segments"><button data-value="3" type="button">3</button><button class="is-active" data-value="5" type="button">5</button><button data-value="8" type="button">8</button></div></div>
+        <button id="start-button" class="button primary" type="button" disabled><span data-i18n="start">Commencer</span><span>&rarr;</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="private-screen" class="screen private-screen" hidden>
+    <div class="private-card">
+      <span class="private-icon">&#128065;</span>
+      <p id="private-kicker">Passez l'écran à</p>
+      <h1 id="judge-name">Joueur</h1>
+      <p id="private-copy">Les autres joueurs détournent le regard.</p>
+      <button id="reveal-button" class="button primary" type="button" data-i18n="revealSecret">Voir la règle secrète</button>
+    </div>
+  </section>
+
+  <section id="secret-screen" class="screen private-screen" hidden>
+    <div class="private-card secret-card">
+      <p data-i18n="yourRule">Votre règle secrète</p>
+      <span id="secret-icon" class="secret-icon">&#127754;</span>
+      <h1 id="secret-rule">Les choses qui peuvent flotter</h1>
+      <p data-i18n="judgeHint">Acceptez uniquement les cartes qui respectent cette règle.</p>
+      <button id="hide-button" class="button primary" type="button"><span data-i18n="hideStart">Masquer et jouer</span><span>&rarr;</span></button>
+    </div>
+  </section>
+
+  <section id="play-screen" class="screen play-screen" hidden>
+    <div class="round-bar">
+      <div><span id="round-label">Manche 1 sur 5</span><strong id="judge-label">Juge : Joueur</strong></div>
+      <button id="reveal-rule-button" class="button secondary" type="button" data-i18n="giveUp">Révéler</button>
+    </div>
+    <section class="game-heading"><p data-i18n="chooseCard">Choisissez une carte à tester</p><h1 data-i18n="findRule">Quelle est la règle secrète ?</h1></section>
+    <div class="board">
+      <section class="result-column accepted"><header><span>&#10003;</span><strong data-i18n="accepted">Accepté</strong></header><div id="accepted-cards" class="classified-cards"></div></section>
+      <section class="card-pool"><div id="card-grid" class="card-grid"></div></section>
+      <section class="result-column rejected"><header><span>&times;</span><strong data-i18n="rejected">Refusé</strong></header><div id="rejected-cards" class="classified-cards"></div></section>
+    </div>
+    <aside id="judge-bar" class="judge-bar" hidden>
+      <div class="selected-card"><span id="selected-icon">&#128640;</span><strong id="selected-name">Fusée</strong></div>
+      <p data-i18n="judgeQuestion">Cette carte respecte-t-elle la règle ?</p>
+      <div><button id="reject-button" class="decision reject" type="button"><span>&times;</span><span data-i18n="reject">Refuser</span></button><button id="accept-button" class="decision accept" type="button"><span>&#10003;</span><span data-i18n="accept">Accepter</span></button></div>
+    </aside>
+    <form id="guess-form" class="guess-form">
+      <label for="guess-input" data-i18n="guessLabel">Vous pensez avoir trouvé ?</label>
+      <div><input id="guess-input" autocomplete="off" placeholder="Entrez la règle..."><button class="button primary" type="submit" data-i18n="guess">Proposer</button></div>
+      <span id="guess-feedback"></span>
+    </form>
+  </section>
+
+  <section id="result-screen" class="screen result-screen" hidden>
+    <div class="result-card">
+      <p id="result-kicker">Règle trouvée</p><span id="result-icon" class="secret-icon">&#127754;</span><h1 id="result-rule">Les choses qui peuvent flotter</h1><p id="result-copy">Bien observé !</p>
+      <button id="next-button" class="button primary" type="button"><span id="next-label">Manche suivante</span><span>&rarr;</span></button>
+    </div>
+  </section>
+
+  <section id="final-screen" class="screen final-screen" hidden>
+    <header class="screen-heading"><p data-i18n="finalKicker">Enquête terminée</p><h1 data-i18n="finalTitle">Toutes les règles sont levées</h1><span id="final-summary">5 règles jouées</span></header>
+    <div id="recap" class="recap"></div>
+    <div class="final-actions"><button id="settings-button" class="button secondary" type="button" data-i18n="settings">Modifier les joueurs</button><button id="again-button" class="button primary" type="button" data-i18n="again">Rejouer</button></div>
+  </section>
+</main>
+<div id="toast" class="toast"></div>
+</body>
+</html>

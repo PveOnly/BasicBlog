@@ -63,6 +63,38 @@ games/
     |-- game.js
     |-- cover.png
     `-- favicon.svg
+`-- would-you-rather/
+    |-- index.html
+    |-- game.css
+    |-- game.js
+    |-- cover.png
+    `-- favicon.svg
+`-- opinion-impopulaire/
+    |-- index.html
+    |-- game.css
+    |-- game.js
+    |-- cover.png
+    `-- favicon.svg
+`-- caption-battle/
+    |-- index.html
+    |-- game.css
+    |-- game.js
+    |-- sheet-1.png
+    |-- sheet-2.png
+    |-- cover.png
+    `-- favicon.svg
+`-- secret-rule/
+    |-- index.html
+    |-- game.css
+    |-- game.js
+    |-- cover.png
+    `-- favicon.svg
+`-- smash-or-pass/
+    |-- index.html
+    |-- game.css
+    |-- game.js
+    |-- cover.png
+    `-- favicon.svg
 ```
 
 ## Add Another Game

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#15121a">
+  <title>Smash or Pass</title>
+  <meta name="description" content="Votez Smash ou Pass sur des objets improbables et des personnages de fiction.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="game.js"></script>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar"><a href="../" class="back-link"><span>&larr;</span><span data-i18n="games">Jeux</span></a><div class="brand"><span class="brand-mark">S/P</span><span>Smash or Pass</span></div><button id="language-button" class="language-button" type="button">EN</button></header>
+  <section id="setup-screen" class="screen setup-screen">
+    <header class="screen-heading"><p data-i18n="eyebrow">Aucun jugement, juste des choix</p><h1 data-i18n="setupTitle">Qui ose voter ?</h1><span id="player-status">Ajoutez au moins 2 joueurs</span></header>
+    <div class="setup-tool">
+      <form id="add-form" class="add-form"><label for="player-input" data-i18n="playerName">Nom du joueur</label><div><input id="player-input" maxlength="18" autocomplete="off"><button class="add-button" type="submit">+</button></div></form>
+      <div id="roster" class="roster"></div>
+      <div class="settings-row">
+        <div class="setting"><span data-i18n="cards">Cartes</span><div id="round-options" class="segments"><button data-value="10" class="is-active" type="button">10</button><button data-value="20" type="button">20</button><button data-value="30" type="button">30</button></div></div>
+        <div class="setting"><span data-i18n="category">Catégorie</span><div id="category-options" class="segments category-segments"><button data-value="mix" class="is-active" type="button" data-i18n="mix">Mix</button><button data-value="objects" type="button" data-i18n="objects">Objets</button><button data-value="characters" type="button" data-i18n="characters">Personnages</button></div></div>
+        <button id="start-button" class="button primary" type="button" disabled><span data-i18n="start">Commencer</span><span>&rarr;</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="play-screen" class="screen play-screen" hidden>
+    <div class="round-bar"><div><span id="round-label">Carte 1 sur 10</span><strong id="vote-progress">Vote 1 sur 4</strong></div><button id="skip-button" class="button secondary" type="button"><span>&#8635;</span><span data-i18n="skip">Changer</span></button></div>
+    <div class="play-layout">
+      <section class="subject-card">
+        <span id="subject-type" class="subject-type">Objet improbable</span>
+        <span id="subject-icon" class="subject-icon">🍟</span>
+        <h1 id="subject-name">Une friteuse à air</h1>
+        <p id="subject-detail">Toujours prête en moins de 15 minutes.</p>
+        <div id="result-meter" class="result-meter" hidden><div id="smash-meter"></div><span id="smash-percent">50% Smash</span><span id="pass-percent">50% Pass</span></div>
+      </section>
+      <div class="vote-panel">
+        <p id="state-label">À toi de voter</p><h2 id="voter-name">Joueur</h2>
+        <div class="vote-buttons"><button class="vote-button smash" data-vote="smash" type="button"><span>💥</span><strong>SMASH</strong></button><button class="vote-button pass" data-vote="pass" type="button"><span>✋</span><strong>PASS</strong></button></div>
+        <div class="vote-columns"><div><span>SMASH</span><div id="smash-avatars" class="avatar-stack"></div></div><div><span>PASS</span><div id="pass-avatars" class="avatar-stack"></div></div></div>
+        <button id="next-button" class="button primary next-button" type="button" hidden><span id="next-label">Carte suivante</span><span>&rarr;</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="final-screen" class="screen final-screen" hidden>
+    <header class="screen-heading"><p data-i18n="finalKicker">Votes terminés</p><h1 data-i18n="finalTitle">Le verdict du groupe</h1><span id="final-summary">10 cartes jugées</span></header>
+    <div class="final-columns"><section><h2 data-i18n="topSmash">Les plus Smash</h2><div id="top-smash" class="recap"></div></section><section><h2 data-i18n="topPass">Les plus Pass</h2><div id="top-pass" class="recap"></div></section></div>
+    <div class="final-actions"><button id="settings-button" class="button secondary" type="button" data-i18n="settings">Modifier les joueurs</button><button id="again-button" class="button primary" type="button" data-i18n="again">Rejouer</button></div>
+  </section>
+</main>
+</body>
+</html>
