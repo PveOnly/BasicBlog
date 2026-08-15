@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#100d18">
+    <title>Category Bomb</title>
+    <meta name="description" content="Passez la bombe en donnant une réponse valide avant l'explosion.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="game.css">
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="back-link" href="../"><span aria-hidden="true">&larr;</span><span data-i18n="games">Jeux</span></a>
+        <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i></span><span>Category Bomb</span></div>
+        <div class="header-actions">
+          <button class="icon-button sound-button" id="sound-button" type="button" aria-label="Couper le son" title="Couper le son"><span aria-hidden="true">&#9835;</span></button>
+          <button class="language-button" id="language-button" type="button">EN</button>
+        </div>
+      </header>
+
+      <section class="screen setup-screen" id="setup-screen">
+        <header class="hero">
+          <div>
+            <p data-i18n="setupEyebrow">Réponds. Passe. Ne sois pas le dernier.</p>
+            <h1><span data-i18n="setupTitle">La bombe tourne.</span><br><em data-i18n="setupAccent">Le chrono reste secret.</em></h1>
+          </div>
+          <div class="hero-bomb" aria-hidden="true"><div class="fuse"><i></i></div><div class="bomb-core"><span></span></div></div>
+        </header>
+
+        <section class="rules" aria-labelledby="rules-title">
+          <h2 id="rules-title" data-i18n="howToPlay">Comment jouer</h2>
+          <ol>
+            <li><strong>1</strong><span data-i18n="ruleOne">Le joueur affiché donne une réponse à la catégorie.</span></li>
+            <li><strong>2</strong><span data-i18n="ruleTwo">Réponse valide : appuyez et passez immédiatement au suivant.</span></li>
+            <li><strong>3</strong><span data-i18n="ruleThree">Celui qui tient la bombe à l'explosion perd une vie.</span></li>
+          </ol>
+        </section>
+
+        <section class="settings-panel" aria-label="Paramètres de partie">
+          <div class="setting">
+            <div><span data-i18n="players">Joueurs</span><small data-i18n="playersHelp">Asseyez-vous dans l'ordre des numéros</small></div>
+            <div class="segments" data-setting="players">
+              <button type="button" data-value="5">5</button><button class="is-active" type="button" data-value="6">6</button><button type="button" data-value="7">7</button>
+            </div>
+          </div>
+          <div class="seat-preview" id="seat-preview"></div>
+          <div class="setting-grid">
+            <div class="setting compact">
+              <div><span data-i18n="lives">Vies</span><small data-i18n="livesHelp">Par joueur</small></div>
+              <div class="segments" data-setting="lives">
+                <button type="button" data-value="1">1</button><button class="is-active" type="button" data-value="2">2</button><button type="button" data-value="3">3</button>
+              </div>
+            </div>
+            <div class="setting compact">
+              <div><span data-i18n="fuse">Mèche</span><small data-i18n="fuseHelp">Durée toujours imprévisible</small></div>
+              <div class="segments words" data-setting="fuse">
+                <button type="button" data-value="quick" data-i18n="quick">Courte</button><button class="is-active" type="button" data-value="classic" data-i18n="classic">Classique</button><button type="button" data-value="long" data-i18n="long">Longue</button>
+              </div>
+            </div>
+          </div>
+          <button class="button primary start-button" id="start-button" type="button"><span data-i18n="start">Allumer la mèche</span><span aria-hidden="true">&rarr;</span></button>
+          <p class="no-input"><span aria-hidden="true">&#10003;</span><span data-i18n="noInput">Aucun téléphone. Aucun texte à saisir. Une seule télécommande suffit.</span></p>
+        </section>
+      </section>
+
+      <section class="screen play-screen" id="play-screen" hidden>
+        <div class="round-bar">
+          <div><span id="round-label">Manche 1</span><strong id="alive-label">6 joueurs en jeu</strong></div>
+          <button class="button secondary skip-button" id="skip-button" type="button"><span aria-hidden="true">&#8635;</span><span data-i18n="changeCategory">Changer</span></button>
+        </div>
+
+        <section class="ready-stage" id="ready-stage">
+          <div class="category-chip" id="ready-theme">Quotidien</div>
+          <p data-i18n="category">Catégorie</p>
+          <h1 id="ready-prompt">Des choses que l'on trouve dans une cuisine</h1>
+          <div class="starter-card"><span data-i18n="startsWith">La bombe commence chez</span><strong id="starter-name">Joueur 1</strong></div>
+          <p class="ready-help" data-i18n="readyHelp">Lisez la catégorie. Le chrono secret démarre au prochain clic.</p>
+          <button class="button primary ignite-button" id="ignite-button" type="button"><span data-i18n="ignite">Démarrer la bombe</span><span aria-hidden="true">&#9889;</span></button>
+        </section>
+
+        <section class="live-stage" id="live-stage" hidden>
+          <div class="prompt-strip"><span id="live-theme">Quotidien</span><strong id="live-prompt">Des choses que l'on trouve dans une cuisine</strong></div>
+          <div class="live-board">
+            <div class="bomb-wrap" id="bomb-wrap" aria-hidden="true">
+              <div class="spark spark-one"></div><div class="spark spark-two"></div><div class="spark spark-three"></div>
+              <div class="live-fuse"><i></i></div>
+              <div class="live-bomb"><span></span></div>
+            </div>
+            <div class="turn-card" id="turn-card">
+              <p data-i18n="bombWith">La bombe est chez</p>
+              <div class="player-token" id="active-token">1</div>
+              <h1 id="active-name">Joueur 1</h1>
+              <span id="active-lives">♥ ♥</span>
+            </div>
+          </div>
+          <div class="live-actions">
+            <button class="button reject" id="reject-button" type="button"><span aria-hidden="true">&times;</span><span data-i18n="reject">Refusée — il rejoue</span></button>
+            <button class="button accept" id="accept-button" type="button"><span data-i18n="accept">Valide — passe la bombe</span><span aria-hidden="true">&rarr;</span></button>
+          </div>
+          <p class="key-hint"><kbd>X</kbd> <span data-i18n="rejectShort">refuser</span><span>·</span><kbd>Entrée</kbd> <span data-i18n="acceptShort">valider</span></p>
+        </section>
+
+        <section class="result-stage" id="result-stage" hidden>
+          <div class="blast" aria-hidden="true"><span>BOOM</span></div>
+          <p id="result-eyebrow">La bombe a choisi</p>
+          <h1 id="victim-name">Joueur 4</h1>
+          <strong class="life-result" id="life-result">Une vie perdue</strong>
+          <p class="result-detail" id="result-detail">Il lui reste 1 vie.</p>
+          <div class="round-roster" id="round-roster"></div>
+          <button class="button primary next-button" id="next-button" type="button"><span id="next-label">Manche suivante</span><span aria-hidden="true">&rarr;</span></button>
+        </section>
+      </section>
+
+      <section class="screen final-screen" id="final-screen" hidden>
+        <div class="final-burst" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p data-i18n="winnerEyebrow">Dernier joueur debout</p>
+        <div class="winner-token" id="winner-token">2</div>
+        <h1 id="winner-name">Joueur 2</h1>
+        <span data-i18n="winnerSubtitle">La bombe ne l'a jamais vu venir.</span>
+        <div class="final-actions"><button class="button secondary" id="settings-button" type="button" data-i18n="settings">Paramètres</button><button class="button primary" id="again-button" type="button"><span data-i18n="again">Rejouer</span><span aria-hidden="true">&#8635;</span></button></div>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

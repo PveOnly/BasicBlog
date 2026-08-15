@@ -104,6 +104,34 @@ const TOPICS = [
   { en: "Sharing a hotel room tests a friendship better than anything else.", fr: "Partager une chambre d'hôtel teste une amitié mieux que tout le reste." },
 ];
 
+TOPICS.push(
+  { en:"Every group holiday needs one official leader.", fr:"Chaque voyage en groupe a besoin d'un chef officiel." },
+  { en:"A restaurant with a huge menu is always suspicious.", fr:"Un restaurant avec un menu immense est toujours suspect." },
+  { en:"Voice messages should never last longer than one minute.", fr:"Les messages vocaux ne devraient jamais dépasser une minute." },
+  { en:"Board games are better when nobody fully understands the rules.", fr:"Les jeux de société sont meilleurs quand personne ne comprend complètement les règles." },
+  { en:"The aisle seat is better than the window seat on long flights.", fr:"La place côté couloir est meilleure que le hublot sur les longs vols." },
+  { en:"Breakfast buffets are the main reason to choose a hotel.", fr:"Le buffet du petit-déjeuner est la principale raison de choisir un hôtel." },
+  { en:"Every friend group should have a shared dress code for parties.", fr:"Chaque groupe d'amis devrait avoir un code vestimentaire commun pour les soirées." },
+  { en:"A movie over two hours needs an intermission.", fr:"Un film de plus de deux heures a besoin d'un entracte." },
+  { en:"It is better to arrive too early than exactly on time.", fr:"Il vaut mieux arriver trop tôt qu'exactement à l'heure." },
+  { en:"Restaurants should offer a small tasting portion of every dessert.", fr:"Les restaurants devraient proposer une petite portion de dégustation de chaque dessert." },
+  { en:"People should be allowed to vote songs off a party playlist.", fr:"Les invités devraient pouvoir éliminer des chansons d'une playlist de soirée." },
+  { en:"A rainy holiday is more memorable than a perfect sunny one.", fr:"Des vacances pluvieuses sont plus mémorables que des vacances parfaitement ensoleillées." },
+  { en:"The best seat at a concert is near the back.", fr:"La meilleure place à un concert se trouve près du fond." },
+  { en:"Everyone should try living without social media for one month.", fr:"Tout le monde devrait essayer de vivre un mois sans réseaux sociaux." },
+  { en:"A shared starter causes more problems than it solves.", fr:"Une entrée à partager crée plus de problèmes qu'elle n'en résout." },
+  { en:"A guided tour is better than exploring a city alone.", fr:"Une visite guidée est meilleure que découvrir une ville seul." },
+  { en:"The person who chooses the restaurant should make the reservation.", fr:"La personne qui choisit le restaurant devrait faire la réservation." },
+  { en:"Rewatching a favorite series is better than starting an average new one.", fr:"Revoir sa série préférée est mieux que commencer une nouvelle série moyenne." },
+  { en:"Pets should be welcome in every office.", fr:"Les animaux devraient être acceptés dans tous les bureaux." },
+  { en:"Surprise parties are more stressful than fun.", fr:"Les fêtes surprises sont plus stressantes qu'amusantes." },
+  { en:"A phone-free dinner should be the default with friends.", fr:"Un dîner sans téléphone devrait être la règle entre amis." },
+  { en:"Cold pizza is a legitimate breakfast.", fr:"La pizza froide est un petit-déjeuner tout à fait valable." },
+  { en:"People should stop pretending to enjoy very spicy food.", fr:"Les gens devraient arrêter de prétendre aimer les plats très épicés." },
+  { en:"The last day of a holiday should contain no planned activities.", fr:"Le dernier jour des vacances ne devrait contenir aucune activité planifiée." },
+  { en:"Karaoke is better when the singers are terrible.", fr:"Le karaoké est meilleur quand les chanteurs sont mauvais." }
+);
+
 const setupScreen=document.querySelector("#setup-screen"),playScreen=document.querySelector("#play-screen"),finalScreen=document.querySelector("#final-screen");
 const addForm=document.querySelector("#add-form"),playerInput=document.querySelector("#player-input"),roster=document.querySelector("#roster"),playerStatus=document.querySelector("#player-status"),startButton=document.querySelector("#start-button");
 const roundLabel=document.querySelector("#round-label"),scoreLabel=document.querySelector("#score-label"),skipButton=document.querySelector("#skip-button"),topicText=document.querySelector("#topic-text"),leftDuelist=document.querySelector("#left-duelist"),rightDuelist=document.querySelector("#right-duelist"),timerValue=document.querySelector("#timer-value"),voteHeading=document.querySelector("#vote-heading"),stateLabel=document.querySelector("#state-label"),actionDetail=document.querySelector("#action-detail"),actionButton=document.querySelector("#action-button"),actionLabel=document.querySelector("#action-label"),winner=document.querySelector("#winner"),leaderboard=document.querySelector("#leaderboard"),languageButton=document.querySelector("#language-button"),toast=document.querySelector("#toast");

@@ -1,4 +1,57 @@
-<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#161616"><title>Opinion Impopulaire</title><meta name="description" content="Débattez des opinions impopulaires et révélez le vote du groupe."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="game.css"><script defer src="game.js"></script></head><body><main class="shell"><header class="topbar"><a href="../" class="back-link"><span>&larr;</span><span data-i18n="games">Jeux</span></a><div class="brand"><span class="brand-mark">!</span><span>Opinion Impopulaire</span></div><button id="language-button" class="language-button">EN</button></header>
-<section id="setup-screen" class="screen setup-screen"><header class="screen-heading"><p data-i18n="eyebrow">Assumez votre avis</p><h1 data-i18n="setupTitle">Qui va débattre ?</h1><span id="player-status">Ajoutez au moins 2 joueurs</span></header><div class="setup-tool"><form id="add-form" class="add-form"><label for="player-input" data-i18n="playerName">Nom du joueur</label><div><input id="player-input" maxlength="18"><button class="add-button">+</button></div></form><div id="roster" class="roster"></div><div class="settings-row"><div class="setting"><span data-i18n="rounds">Opinions</span><div id="round-options" class="segments"><button data-value="5" type="button">5</button><button class="is-active" data-value="10" type="button">10</button><button data-value="15" type="button">15</button></div></div><button id="start-button" class="button primary" disabled><span data-i18n="start">Commencer</span><span>&rarr;</span></button></div></div></section>
-<section id="play-screen" class="screen play-screen" hidden><div class="round-bar"><div><span id="round-label">Opinion 1 sur 10</span><strong id="vote-progress">Vote 1 sur 4</strong></div><button id="change-button" class="button secondary"><span>&#8635;</span><span data-i18n="change">Changer</span></button></div><section class="question-band"><p data-i18n="question">Opinion impopulaire</p><h1 id="question-title">Le petit-déjeuner est meilleur le soir.</h1></section><div id="choice-grid" class="choice-grid"><button class="choice-card choice-a" data-side="0"><span class="choice-icon">✓</span><strong id="choice-a">D'accord</strong><div id="avatars-a" class="avatar-stack"></div><span id="percent-a" class="percent" hidden></span></button><div class="or-mark">VS</div><button class="choice-card choice-b" data-side="1"><span class="choice-icon">×</span><strong id="choice-b">Pas d'accord</strong><div id="avatars-b" class="avatar-stack"></div><span id="percent-b" class="percent" hidden></span></button></div><footer class="action-bar"><div><span id="state-label">À toi de voter</span><strong id="voter-name">Joueur</strong></div><button id="next-button" class="button primary" hidden><span id="next-label">Opinion suivante</span><span>&rarr;</span></button></footer></section>
-<section id="final-screen" class="screen final-screen" hidden><header class="screen-heading"><p data-i18n="finalEyebrow">Débats terminés</p><h1 data-i18n="finalTitle">Vos avis sont publics</h1><span id="final-summary"></span></header><div id="recap" class="recap"></div><div class="final-actions"><button id="settings-button" class="button secondary" data-i18n="settings">Modifier les joueurs</button><button id="again-button" class="button primary" data-i18n="again">Rejouer</button></div></section></main><div id="toast" class="toast"></div></body></html>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#161616">
+    <title>Opinion Impopulaire</title>
+    <meta name="description" content="Débattez des opinions impopulaires et révélez le vote du groupe.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="game.css">
+    <link rel="stylesheet" href="memory.css">
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a href="../" class="back-link"><span>&larr;</span><span data-i18n="games">Jeux</span></a>
+        <div class="brand"><span class="brand-mark">!</span><span>Opinion Impopulaire</span></div>
+        <button id="language-button" class="language-button">EN</button>
+      </header>
+
+      <section id="setup-screen" class="screen setup-screen">
+        <header class="screen-heading"><p data-i18n="eyebrow">Assumez votre avis</p><h1 data-i18n="setupTitle">Qui va débattre ?</h1><span id="player-status">Ajoutez au moins 2 joueurs</span></header>
+        <div class="setup-tool">
+          <form id="add-form" class="add-form"><label for="player-input" data-i18n="playerName">Nom du joueur</label><div><input id="player-input" maxlength="18"><button class="add-button">+</button></div></form>
+          <div id="roster" class="roster"></div>
+          <div class="settings-row">
+            <div class="setting"><span data-i18n="rounds">Opinions</span><div id="round-options" class="segments"><button data-value="5" type="button">5</button><button class="is-active" data-value="10" type="button">10</button><button data-value="15" type="button">15</button></div></div>
+            <div class="memory-setting">
+              <button class="memory-toggle" id="memory-toggle" type="button" aria-pressed="true"><span class="memory-switch" aria-hidden="true"><i></i></span><span><strong data-i18n="memoryMode">Éviter les répétitions</strong><small id="memory-status">80 opinions inédites</small></span></button>
+              <button class="memory-clear" id="clear-memory-button" type="button" data-i18n="clearMemory">Vider la mémoire</button>
+            </div>
+            <button id="start-button" class="button primary" disabled><span data-i18n="start">Commencer</span><span>&rarr;</span></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="play-screen" class="screen play-screen" hidden>
+        <div class="round-bar"><div><span id="round-label">Opinion 1 sur 10</span><strong id="vote-progress">Vote 1 sur 4</strong></div><button id="change-button" class="button secondary"><span>&#8635;</span><span data-i18n="change">Changer</span></button></div>
+        <section class="question-band"><p data-i18n="question">Opinion impopulaire</p><h1 id="question-title">Le petit-déjeuner est meilleur le soir.</h1></section>
+        <div id="choice-grid" class="choice-grid">
+          <button class="choice-card choice-a" data-side="0"><span class="choice-icon">✓</span><strong id="choice-a">D'accord</strong><div id="avatars-a" class="avatar-stack"></div><span id="percent-a" class="percent" hidden></span></button>
+          <div class="or-mark">VS</div>
+          <button class="choice-card choice-b" data-side="1"><span class="choice-icon">×</span><strong id="choice-b">Pas d'accord</strong><div id="avatars-b" class="avatar-stack"></div><span id="percent-b" class="percent" hidden></span></button>
+        </div>
+        <footer class="action-bar"><div><span id="state-label">À toi de voter</span><strong id="voter-name">Joueur</strong></div><button id="next-button" class="button primary" hidden><span id="next-label">Opinion suivante</span><span>&rarr;</span></button></footer>
+      </section>
+
+      <section id="final-screen" class="screen final-screen" hidden>
+        <header class="screen-heading"><p data-i18n="finalEyebrow">Débats terminés</p><h1 data-i18n="finalTitle">Vos avis sont publics</h1><span id="final-summary"></span></header>
+        <div id="recap" class="recap"></div>
+        <div class="final-actions"><button id="settings-button" class="button secondary" data-i18n="settings">Modifier les joueurs</button><button id="again-button" class="button primary" data-i18n="again">Rejouer</button></div>
+      </section>
+    </main>
+    <div id="toast" class="toast"></div>
+  </body>
+</html>

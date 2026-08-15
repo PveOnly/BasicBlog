@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#111a1e" />
+    <title>Guess the Percentage</title>
+    <meta
+      name="description"
+      content="Estimez le pourcentage du panel et marquez des points en vous approchant de la réponse."
+    />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="game.css" />
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a href="../" class="back-link"
+          ><span>&larr;</span><span data-i18n="games">Jeux</span></a
+        >
+        <div class="brand">
+          <span class="brand-mark">%</span><span>Guess the Percentage</span>
+        </div>
+        <button id="language-button" class="language-button" type="button">
+          EN
+        </button>
+      </header>
+
+      <section id="setup-screen" class="screen setup-screen">
+        <header class="screen-heading">
+          <p data-i18n="eyebrow">Le panel en un nombre</p>
+          <h1 data-i18n="setupTitle">Qui sait estimer la foule ?</h1>
+          <span id="player-status">Ajoutez au moins 2 joueurs</span>
+        </header>
+        <div class="setup-tool">
+          <form id="add-form" class="add-form">
+            <label for="player-input" data-i18n="playerName"
+              >Nom du joueur</label
+            >
+            <div>
+              <input
+                id="player-input"
+                maxlength="18"
+                autocomplete="off"
+              /><button class="add-button" type="submit">+</button>
+            </div>
+          </form>
+          <div id="roster" class="roster"></div>
+          <div class="settings-row">
+            <div class="setting">
+              <span data-i18n="rounds">Questions</span>
+              <div id="round-options" class="segments">
+                <button data-value="5" type="button">5</button
+                ><button data-value="10" class="is-active" type="button">
+                  10</button
+                ><button data-value="15" type="button">15</button>
+              </div>
+            </div>
+            <button
+              id="start-button"
+              class="button primary"
+              type="button"
+              disabled
+            >
+              <span data-i18n="start">Commencer</span><span>&rarr;</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="play-screen" class="screen play-screen" hidden>
+        <div class="round-bar">
+          <div>
+            <span id="round-label">Question 1 sur 10</span
+            ><strong id="turn-label">Estimation 1 sur 4</strong>
+          </div>
+          <button id="change-button" class="button secondary" type="button">
+            <span>&#8635;</span><span data-i18n="change">Changer</span>
+          </button>
+        </div>
+        <section class="question-band">
+          <span id="category-icon" class="category-icon">&#128241;</span>
+          <div>
+            <p id="category-label">Habitudes</p>
+            <h1 id="question-text">
+              Quel pourcentage de personnes dorment avec leur téléphone à portée
+              de main ?
+            </h1>
+            <span data-i18n="panelNote"
+              >Panel de jeu · estimation sur 100 personnes</span
+            >
+          </div>
+        </section>
+
+        <section id="guess-stage" class="guess-stage">
+          <p data-i18n="yourGuess">À toi d'estimer</p>
+          <h2 id="player-name">Alice</h2>
+          <div class="guess-control">
+            <button
+              id="minus-button"
+              class="step-button"
+              type="button"
+              aria-label="Moins 5"
+            >
+              −5
+            </button>
+            <output id="guess-output" for="guess-range"
+              >50<span>%</span></output
+            >
+            <button
+              id="plus-button"
+              class="step-button"
+              type="button"
+              aria-label="Plus 5"
+            >
+              +5
+            </button>
+          </div>
+          <input
+            id="guess-range"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="50"
+          />
+          <div class="range-labels">
+            <span>0%</span><span>50%</span><span>100%</span>
+          </div>
+          <button
+            id="submit-button"
+            class="button primary submit-button"
+            type="button"
+          >
+            <span data-i18n="lock">Verrouiller</span><span>&rarr;</span>
+          </button>
+          <span class="privacy-note" data-i18n="privacy"
+            >Les estimations restent cachées jusqu'au dernier joueur.</span
+          >
+        </section>
+
+        <section id="reveal-stage" class="reveal-stage" hidden>
+          <header>
+            <p data-i18n="panelAnswer">Réponse du panel</p>
+            <div id="answer-value">72<span>%</span></div>
+            <strong id="answer-note">72 personnes sur 100</strong>
+          </header>
+          <div class="scale">
+            <div class="scale-track">
+              <span class="tick tick-0">0</span
+              ><span class="tick tick-50">50</span
+              ><span class="tick tick-100">100</span>
+              <div id="answer-marker" class="answer-marker"><span>%</span></div>
+              <div id="guess-markers"></div>
+            </div>
+          </div>
+          <div id="round-results" class="round-results"></div>
+          <button
+            id="next-button"
+            class="button primary next-button"
+            type="button"
+          >
+            <span id="next-label">Question suivante</span><span>&rarr;</span>
+          </button>
+        </section>
+      </section>
+
+      <section id="final-screen" class="screen final-screen" hidden>
+        <header class="screen-heading">
+          <p data-i18n="finalKicker">Le panel a parlé</p>
+          <h1 data-i18n="finalTitle">Classement des estimateurs</h1>
+          <span id="final-summary">10 questions jouées</span>
+        </header>
+        <div id="podium" class="podium"></div>
+        <div id="final-results" class="final-results"></div>
+        <div class="final-actions">
+          <button
+            id="settings-button"
+            class="button secondary"
+            type="button"
+            data-i18n="settings"
+          >
+            Modifier les joueurs</button
+          ><button
+            id="again-button"
+            class="button primary"
+            type="button"
+            data-i18n="again"
+          >
+            Rejouer
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

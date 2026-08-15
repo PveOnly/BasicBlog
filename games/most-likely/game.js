@@ -1,6 +1,9 @@
 const ROSTER_KEY = "most-likely-roster-v1";
 const HISTORY_KEY = "most-likely-history-v1";
 const LANGUAGE_KEY = "most-likely-language-v1";
+const SEEN_PROMPTS_KEY = "most-likely-seen-prompts-v1";
+const ACTIVE_MEMORY_RUN_KEY = "most-likely-active-memory-run-v1";
+const MEMORY_MODE_KEY = "most-likely-memory-mode-v1";
 const MAX_PLAYERS = 12;
 
 const TRANSLATIONS = {
@@ -59,6 +62,12 @@ const TRANSLATIONS = {
     closePastGames: "Close past games",
     switchLanguage: "Passer en français",
     playersLabel: "Players",
+    memoryMode: "Avoid repeats",
+    memoryRemaining: "{count} unseen prompts",
+    memoryDisabled: "Memory is off",
+    clearMemory: "Reset memory",
+    memoryCleared: "Prompt memory cleared.",
+    memoryCycle: "All prompts were seen. A fresh cycle has started.",
   },
   fr: {
     pageTitle: "Qui serait le plus...",
@@ -115,6 +124,12 @@ const TRANSLATIONS = {
     closePastGames: "Fermer les parties passées",
     switchLanguage: "Switch to English",
     playersLabel: "Joueurs",
+    memoryMode: "Éviter les répétitions",
+    memoryRemaining: "{count} questions inédites",
+    memoryDisabled: "Mémoire désactivée",
+    clearMemory: "Vider la mémoire",
+    memoryCleared: "Mémoire des questions effacée.",
+    memoryCycle: "Toutes les questions ont été vues. Un nouveau cycle commence.",
   },
 };
 
@@ -385,6 +400,99 @@ const PROMPTS = [
   { category: "chaos", text: "adopt a random object as the group's mascot?", fr: "adopter un objet quelconque comme mascotte du groupe ?" },
 ];
 
+PROMPTS.push(
+  { category:"holiday", text:"book an activity for sunrise and regret it immediately?", fr:"réserver une activité au lever du soleil puis le regretter immédiatement ?" },
+  { category:"holiday", text:"learn five words of the local language and use them constantly?", fr:"apprendre cinq mots de la langue locale et les utiliser sans arrêt ?" },
+  { category:"holiday", text:"turn a short walk into a three-hour expedition?", fr:"transformer une petite balade en expédition de trois heures ?" },
+  { category:"holiday", text:"bring home the strangest souvenir?", fr:"rapporter le souvenir le plus étrange ?" },
+  { category:"holiday", text:"find the best restaurant without reading any reviews?", fr:"trouver le meilleur restaurant sans lire aucun avis ?" },
+  { category:"social", text:"remember everyone's exact drink order?", fr:"se souvenir de la commande exacte de tout le monde ?" },
+  { category:"social", text:"organize a reunion nobody thought would happen?", fr:"organiser des retrouvailles que personne ne pensait possibles ?" },
+  { category:"social", text:"send a ten-minute voice message to explain a simple story?", fr:"envoyer un vocal de dix minutes pour raconter une histoire simple ?" },
+  { category:"social", text:"become best friends with a friend's parent?", fr:"devenir meilleur ami avec le parent d'un ami ?" },
+  { category:"social", text:"bring a board game to every gathering?", fr:"apporter un jeu de société à chaque soirée ?" },
+  { category:"food", text:"order the spiciest dish and pretend everything is fine?", fr:"commander le plat le plus épicé et prétendre que tout va bien ?" },
+  { category:"food", text:"eat dessert while everyone else is still choosing?", fr:"manger son dessert pendant que les autres choisissent encore ?" },
+  { category:"food", text:"invent a surprisingly good recipe from leftovers?", fr:"inventer une recette étonnamment bonne avec des restes ?" },
+  { category:"food", text:"carry emergency snacks everywhere?", fr:"transporter des snacks de secours partout ?" },
+  { category:"food", text:"order the strangest item on the menu?", fr:"commander le plat le plus étrange du menu ?" },
+  { category:"future", text:"host a television show one day?", fr:"présenter une émission de télévision un jour ?" },
+  { category:"future", text:"live in a tiny house in the middle of nowhere?", fr:"vivre dans une tiny house au milieu de nulle part ?" },
+  { category:"future", text:"turn a strange hobby into a successful business?", fr:"transformer un loisir étrange en entreprise à succès ?" },
+  { category:"future", text:"be interviewed about an accidental invention?", fr:"être interviewé pour une invention accidentelle ?" },
+  { category:"future", text:"own a robot and give it a dramatic name?", fr:"posséder un robot et lui donner un nom dramatique ?" },
+  { category:"everyday", text:"open the fridge and forget what they wanted?", fr:"ouvrir le réfrigérateur et oublier ce qu'il voulait ?" },
+  { category:"everyday", text:"have seventeen browser tabs open for one simple task?", fr:"avoir dix-sept onglets ouverts pour une tâche simple ?" },
+  { category:"everyday", text:"wear their favorite outfit three days in a row?", fr:"porter sa tenue préférée trois jours de suite ?" },
+  { category:"everyday", text:"clean the entire kitchen to avoid one important task?", fr:"nettoyer toute la cuisine pour éviter une tâche importante ?" },
+  { category:"everyday", text:"wave back at someone who was greeting somebody else?", fr:"répondre au signe de quelqu'un qui saluait une autre personne ?" },
+  { category:"chaos", text:"accidentally become the spokesperson for a cause they just discovered?", fr:"devenir accidentellement porte-parole d'une cause qu'il vient de découvrir ?" },
+  { category:"chaos", text:"press the emergency button just to see what happens?", fr:"appuyer sur le bouton d'urgence juste pour voir ce qui se passe ?" },
+  { category:"chaos", text:"bring home an animal found during a night out?", fr:"ramener chez lui un animal trouvé pendant une soirée ?" },
+  { category:"chaos", text:"turn a quiet dinner into an improvised costume party?", fr:"transformer un dîner calme en soirée déguisée improvisée ?" },
+  { category:"chaos", text:"become the leader of a parade they did not know existed?", fr:"devenir le chef d'un défilé dont il ignorait l'existence ?" },
+  { category:"holiday", text:"negotiate a room upgrade by charming the receptionist?", fr:"obtenir une meilleure chambre en charmant la réception ?" },
+  { category:"holiday", text:"pack every charger but forget the actual device?", fr:"emporter tous les chargeurs mais oublier l'appareil ?" },
+  { category:"holiday", text:"befriend a street cat and plan to bring it home?", fr:"se lier d'amitié avec un chat errant et vouloir le ramener ?" },
+  { category:"holiday", text:"volunteer to navigate and lead everyone the wrong way?", fr:"se proposer comme guide et emmener tout le monde dans la mauvaise direction ?" },
+  { category:"holiday", text:"arrive at the airport five hours early?", fr:"arriver à l'aéroport cinq heures en avance ?" },
+  { category:"holiday", text:"sleep through the most scenic part of the journey?", fr:"dormir pendant la plus belle partie du trajet ?" },
+  { category:"holiday", text:"suggest a sunrise hike and regret it first?", fr:"proposer une randonnée au lever du soleil et le regretter en premier ?" },
+  { category:"holiday", text:"understand the local transport system immediately?", fr:"comprendre immédiatement les transports locaux ?" },
+  { category:"holiday", text:"lose the room key twice in one day?", fr:"perdre deux fois la clé de la chambre dans la même journée ?" },
+  { category:"holiday", text:"choose a destination because of one beautiful photo?", fr:"choisir une destination à cause d'une seule belle photo ?" },
+  { category:"social", text:"keep a straight face during the group's worst prank?", fr:"garder son sérieux pendant la pire blague du groupe ?" },
+  { category:"social", text:"introduce two friends who become closer than expected?", fr:"présenter deux amis qui deviendront inséparables ?" },
+  { category:"social", text:"answer the phone without saying hello?", fr:"répondre au téléphone sans dire bonjour ?" },
+  { category:"social", text:"turn a tiny anecdote into a twenty-minute performance?", fr:"transformer une petite anecdote en spectacle de vingt minutes ?" },
+  { category:"social", text:"offer to host everyone and immediately start panicking?", fr:"proposer de recevoir tout le monde puis paniquer immédiatement ?" },
+  { category:"social", text:"notice someone wants to leave and invent their escape?", fr:"remarquer que quelqu'un veut partir et lui inventer une sortie ?" },
+  { category:"social", text:"start clapping before anyone else at a performance?", fr:"commencer à applaudir avant tout le monde pendant un spectacle ?" },
+  { category:"social", text:"make the server laugh before ordering?", fr:"faire rire le serveur avant même de commander ?" },
+  { category:"social", text:"reject every photo while choosing the group picture?", fr:"refuser toutes les photos au moment de choisir celle du groupe ?" },
+  { category:"social", text:"turn a five-minute visit into an entire evening?", fr:"transformer une visite de cinq minutes en soirée entière ?" },
+  { category:"food", text:"dip something completely inappropriate into coffee?", fr:"tremper un aliment complètement improbable dans son café ?" },
+  { category:"food", text:"taste a dish once and recreate it from memory?", fr:"goûter un plat une fois puis le recréer de mémoire ?" },
+  { category:"food", text:"eat the garnish before touching the actual meal?", fr:"manger la décoration avant de toucher au vrai plat ?" },
+  { category:"food", text:"order whatever looks best on the next table?", fr:"commander ce qui semble meilleur sur la table voisine ?" },
+  { category:"food", text:"bring a container specifically for restaurant leftovers?", fr:"apporter une boîte spécialement pour les restes du restaurant ?" },
+  { category:"food", text:"defend a universally disliked food with passion?", fr:"défendre avec passion un aliment que tout le monde déteste ?" },
+  { category:"food", text:"forget a cake in the oven while telling a story?", fr:"oublier un gâteau au four en racontant une histoire ?" },
+  { category:"food", text:"turn a buffet into a detailed strategy game?", fr:"transformer un buffet en véritable jeu de stratégie ?" },
+  { category:"food", text:"snack while preparing another snack?", fr:"grignoter en préparant un autre snack ?" },
+  { category:"food", text:"know exactly which bakery still has warm bread?", fr:"savoir exactement quelle boulangerie a encore du pain chaud ?" },
+  { category:"future", text:"open a bookshop with a resident cat?", fr:"ouvrir une librairie avec un chat résident ?" },
+  { category:"future", text:"become a world expert on an extremely niche topic?", fr:"devenir expert mondial d'un sujet extrêmement précis ?" },
+  { category:"future", text:"give a brilliant speech with no preparation?", fr:"faire un discours brillant sans aucune préparation ?" },
+  { category:"future", text:"discover they have a famous distant relative?", fr:"découvrir un lien de parenté lointain avec une célébrité ?" },
+  { category:"future", text:"restore an old building instead of buying a new home?", fr:"restaurer un vieux bâtiment plutôt qu'acheter une maison neuve ?" },
+  { category:"future", text:"create an app the whole group actually uses?", fr:"créer une application que tout le groupe utilise vraiment ?" },
+  { category:"future", text:"own far too many houseplants?", fr:"posséder beaucoup trop de plantes d'intérieur ?" },
+  { category:"future", text:"join the local council to fix one tiny problem?", fr:"rejoindre le conseil municipal pour régler un minuscule problème ?" },
+  { category:"future", text:"publish a memoir nobody expected?", fr:"publier des mémoires que personne n'attendait ?" },
+  { category:"future", text:"build their dream home around one unusual feature?", fr:"construire la maison de ses rêves autour d'un détail insolite ?" },
+  { category:"everyday", text:"reread a simple message ten times before sending it?", fr:"relire dix fois un message simple avant de l'envoyer ?" },
+  { category:"everyday", text:"make the bed only because guests are coming?", fr:"faire son lit uniquement parce que des invités arrivent ?" },
+  { category:"everyday", text:"talk to an appliance when it stops working?", fr:"parler à un appareil quand il cesse de fonctionner ?" },
+  { category:"everyday", text:"carry a reusable bag and forget to use it?", fr:"transporter un sac réutilisable puis oublier de s'en servir ?" },
+  { category:"everyday", text:"put something somewhere safe and never find it again?", fr:"ranger quelque chose en lieu sûr puis ne jamais le retrouver ?" },
+  { category:"everyday", text:"check the weather and still wear the wrong clothes?", fr:"regarder la météo puis porter quand même la mauvaise tenue ?" },
+  { category:"everyday", text:"start deep-cleaning the house at midnight?", fr:"commencer un grand ménage à minuit ?" },
+  { category:"everyday", text:"use their favorite mug as permanent desk storage?", fr:"utiliser sa tasse préférée comme rangement de bureau permanent ?" },
+  { category:"everyday", text:"remember an obscure fact but forget why they entered the room?", fr:"retenir un fait obscur mais oublier pourquoi il est entré dans la pièce ?" },
+  { category:"everyday", text:"apologize to a piece of furniture after bumping into it?", fr:"s'excuser auprès d'un meuble après l'avoir heurté ?" },
+  { category:"chaos", text:"board the wrong wedding bus and only notice at the venue?", fr:"monter dans le mauvais bus de mariage et ne s'en rendre compte qu'à l'arrivée ?" },
+  { category:"chaos", text:"accidentally win an auction by waving at someone?", fr:"gagner accidentellement une enchère en faisant signe à quelqu'un ?" },
+  { category:"chaos", text:"give a street interview that becomes unexpectedly viral?", fr:"donner une interview dans la rue qui devient virale ?" },
+  { category:"chaos", text:"start a dance circle and immediately escape from it?", fr:"lancer un cercle de danse puis s'en échapper immédiatement ?" },
+  { category:"chaos", text:"try to fix a leak and flood the entire room?", fr:"tenter de réparer une fuite et inonder toute la pièce ?" },
+  { category:"chaos", text:"accept a dare before hearing what it is?", fr:"accepter un défi avant de savoir de quoi il s'agit ?" },
+  { category:"chaos", text:"be mistaken for event staff and start helping?", fr:"être pris pour un membre du personnel et commencer à aider ?" },
+  { category:"chaos", text:"set off confetti indoors at the worst possible moment?", fr:"déclencher des confettis à l'intérieur au pire moment ?" },
+  { category:"chaos", text:"insist on a shortcut that makes the journey twice as long?", fr:"insister pour prendre un raccourci qui double la durée du trajet ?" },
+  { category:"chaos", text:"turn a power cut into a themed party?", fr:"transformer une panne de courant en soirée à thème ?" }
+);
+
 const setupScreen = document.querySelector("#setup-screen");
 const playScreen = document.querySelector("#play-screen");
 const finalScreen = document.querySelector("#final-screen");
@@ -422,18 +530,20 @@ const closeHistoryButton = document.querySelector("#close-history-button");
 const toast = document.querySelector("#toast");
 const languageButton = document.querySelector("#language-button");
 const pageDescription = document.querySelector("#page-description");
+const memoryToggle = document.querySelector("#memory-toggle");
+const memoryStatus = document.querySelector("#memory-status");
+const clearMemoryButton = document.querySelector("#clear-memory-button");
 
 let players = loadRoster();
 let language = loadLanguage();
 let selectedRoundCount = 15;
-let promptDeck = [];
 let gamePrompts = [];
-let replacementPromptIndex = 0;
 let currentRoundIndex = 0;
 let activePlayerIndex = 0;
 let votes = [];
 let isRevealed = false;
 let displayedResult = null;
+let memoryEnabled = localStorage.getItem(MEMORY_MODE_KEY) !== "off";
 let toastTimer;
 
 function loadLanguage() {
@@ -479,6 +589,57 @@ function shuffle(items) {
     [result[index], result[target]] = [result[target], result[index]];
   }
   return result;
+}
+
+function loadMemoryKeys(storageKey) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    return Array.isArray(saved) ? saved.filter((key) => typeof key === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveMemoryKeys(storageKey, keys) {
+  localStorage.setItem(storageKey, JSON.stringify([...new Set(keys)]));
+}
+
+function renderMemorySetting() {
+  const validKeys = new Set(PROMPTS.map((prompt) => prompt.text));
+  const seenCount = loadMemoryKeys(SEEN_PROMPTS_KEY).filter((key) => validKeys.has(key)).length;
+  memoryToggle.setAttribute("aria-pressed", String(memoryEnabled));
+  memoryStatus.textContent = memoryEnabled ? t("memoryRemaining", { count: PROMPTS.length - seenCount }) : t("memoryDisabled");
+  clearMemoryButton.disabled = seenCount === 0 && loadMemoryKeys(ACTIVE_MEMORY_RUN_KEY).length === 0;
+}
+
+function createPromptDeck(requiredCount) {
+  if (!memoryEnabled) return shuffle(PROMPTS);
+  const previousRun = loadMemoryKeys(ACTIVE_MEMORY_RUN_KEY);
+  let seen = new Set(loadMemoryKeys(SEEN_PROMPTS_KEY));
+  let available = PROMPTS.filter((prompt) => !seen.has(prompt.text));
+  if (available.length < requiredCount) {
+    seen = new Set(previousRun);
+    saveMemoryKeys(SEEN_PROMPTS_KEY, previousRun);
+    available = PROMPTS.filter((prompt) => !seen.has(prompt.text));
+    showToast(t("memoryCycle"));
+  }
+  saveMemoryKeys(ACTIVE_MEMORY_RUN_KEY, []);
+  renderMemorySetting();
+  return shuffle(available);
+}
+
+function rememberPrompt(prompt) {
+  if (!memoryEnabled || !prompt) return;
+  saveMemoryKeys(SEEN_PROMPTS_KEY, [...loadMemoryKeys(SEEN_PROMPTS_KEY), prompt.text]);
+  saveMemoryKeys(ACTIVE_MEMORY_RUN_KEY, [...loadMemoryKeys(ACTIVE_MEMORY_RUN_KEY), prompt.text]);
+  renderMemorySetting();
+}
+
+function clearPromptMemory() {
+  localStorage.removeItem(SEEN_PROMPTS_KEY);
+  localStorage.removeItem(ACTIVE_MEMORY_RUN_KEY);
+  renderMemorySetting();
+  showToast(t("memoryCleared"));
 }
 
 function loadRoster() {
@@ -594,6 +755,7 @@ function applyLanguage() {
 
   renderRoster();
   renderHistory();
+  renderMemorySetting();
   if (!playScreen.hidden && gamePrompts.length) refreshPlayCopy();
   if (!finalScreen.hidden && displayedResult) renderFinal(displayedResult);
 }
@@ -727,6 +889,7 @@ function refreshPlayCopy() {
 
 function renderRound() {
   isRevealed = false;
+  rememberPrompt(gamePrompts[currentRoundIndex]);
   refreshPlayCopy();
   playerGrid.replaceChildren(...players.map(createPlayerCard));
   choiceCopy.hidden = false;
@@ -741,9 +904,7 @@ function renderRound() {
 function startGame() {
   if (players.length < 3) return;
   saveRoster();
-  promptDeck = shuffle(PROMPTS);
-  gamePrompts = promptDeck.slice(0, selectedRoundCount);
-  replacementPromptIndex = selectedRoundCount;
+  gamePrompts = createPromptDeck(selectedRoundCount).slice(0, selectedRoundCount);
   currentRoundIndex = 0;
   activePlayerIndex = 0;
   votes = [];
@@ -754,9 +915,12 @@ function startGame() {
 
 function skipPrompt() {
   if (isRevealed) return;
-  if (replacementPromptIndex >= promptDeck.length) promptDeck = shuffle(PROMPTS);
-  gamePrompts[currentRoundIndex] = promptDeck[replacementPromptIndex % promptDeck.length];
-  replacementPromptIndex += 1;
+  const used = new Set(gamePrompts.map((prompt) => prompt.text));
+  const seen = new Set(memoryEnabled ? loadMemoryKeys(SEEN_PROMPTS_KEY) : []);
+  let candidates = PROMPTS.filter((prompt) => !used.has(prompt.text) && !seen.has(prompt.text));
+  if (!candidates.length) candidates = PROMPTS.filter((prompt) => !used.has(prompt.text));
+  const replacement = shuffle(candidates)[0];
+  if (replacement) gamePrompts[currentRoundIndex] = replacement;
   renderRound();
 }
 
@@ -997,6 +1161,12 @@ languageButton.addEventListener("click", () => {
   localStorage.setItem(LANGUAGE_KEY, language);
   applyLanguage();
 });
+memoryToggle.addEventListener("click", () => {
+  memoryEnabled = !memoryEnabled;
+  localStorage.setItem(MEMORY_MODE_KEY, memoryEnabled ? "on" : "off");
+  renderMemorySetting();
+});
+clearMemoryButton.addEventListener("click", clearPromptMemory);
 
 historyList.addEventListener("click", (event) => {
   const button = event.target.closest("[data-history-action]");

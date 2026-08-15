@@ -392,6 +392,85 @@ button {
   min-width: 160px;
 }
 
+.memory-setting {
+  display: flex !important;
+  align-items: center;
+  gap: 8px !important;
+}
+
+.memory-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 6px 11px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.memory-toggle > span:last-child {
+  display: grid;
+  gap: 1px;
+}
+
+.memory-toggle strong {
+  font-size: 12px;
+}
+
+.memory-toggle small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.memory-switch {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #46514d;
+}
+
+.memory-switch i {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: white;
+  transition: transform .16s ease;
+}
+
+.memory-toggle[aria-pressed="true"] .memory-switch {
+  background: var(--mint);
+}
+
+.memory-toggle[aria-pressed="true"] .memory-switch i {
+  transform: translateX(16px);
+}
+
+.memory-clear {
+  min-height: 34px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 850;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.memory-clear:disabled {
+  cursor: default;
+  opacity: .35;
+}
+
 .play-screen {
   padding-bottom: 84px;
 }
@@ -893,6 +972,11 @@ button {
   .setup-options {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .memory-setting {
+    align-items: stretch;
+    justify-content: space-between;
   }
 
   .button--start {

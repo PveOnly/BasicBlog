@@ -59,6 +59,13 @@
                 <button type="button" data-round-count="20">20</button>
               </div>
             </div>
+            <div class="memory-setting">
+              <button class="memory-toggle" id="memory-toggle" type="button" aria-pressed="true">
+                <span class="memory-switch" aria-hidden="true"><i></i></span>
+                <span><strong data-i18n="memoryMode">Avoid repeats</strong><small id="memory-status">330 unseen prompts</small></span>
+              </button>
+              <button class="memory-clear" id="clear-memory-button" type="button" data-i18n="clearMemory">Reset memory</button>
+            </div>
             <button class="button button--primary button--start" id="start-button" type="button" disabled>
               <span data-i18n="startGame">Start game</span>
               <span aria-hidden="true">&rarr;</span>

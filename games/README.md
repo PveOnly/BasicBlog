@@ -95,6 +95,24 @@ games/
     |-- game.js
     |-- cover.png
     `-- favicon.svg
+`-- guess-the-percentage/
+    |-- index.html
+    |-- game.css
+    |-- game.js
+    |-- cover.png
+    `-- favicon.svg
+`-- category-bomb/
+    |-- index.html
+    |-- game.css
+    |-- game.js
+    |-- cover.png
+    `-- favicon.svg
+`-- scene-hijack/
+    |-- index.html
+    |-- game.css
+    |-- game.js
+    |-- cover.png
+    `-- favicon.svg
 ```
 
 ## Add Another Game

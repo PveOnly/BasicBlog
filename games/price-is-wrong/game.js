@@ -82,6 +82,18 @@ const ITEMS = [
   ,{ id:"deep-sea-expedition", type:"experience", icon:"▼", color:"#3f6278", fr:"Une expédition en submersible profond", en:"A deep-sea submersible expedition", detailFr:"Une plongée accompagnée à plusieurs centaines de mètres.", detailEn:"A guided dive several hundred meters below the surface.", price:35000 }
   ,{ id:"moon-meteorite", type:"product", icon:"☾", color:"#716d77", fr:"Un fragment certifié de météorite lunaire", en:"A certified lunar meteorite fragment", detailFr:"Un fragment rare accompagné d'un certificat scientifique.", detailEn:"A rare fragment supplied with scientific certification.", price:50000 }
 ];
+ITEMS.push(
+  { id:"pizza-scissors", type:"product", icon:"✂", color:"#8b5f48", fr:"Des ciseaux à pizza", en:"Pizza scissors", detailFr:"Des ciseaux avec une spatule intégrée pour servir les parts.", detailEn:"Scissors with an integrated spatula for serving slices.", price:15 },
+  { id:"mini-waffle", type:"product", icon:"▦", color:"#8a713d", fr:"Un mini gaufrier", en:"A mini waffle maker", detailFr:"Un appareil compact pour une seule petite gaufre.", detailEn:"A compact appliance for one small waffle.", price:30 },
+  { id:"alpaca-walk", type:"experience", icon:"♞", color:"#6e7653", fr:"Une promenade avec un alpaga", en:"An alpaca walk", detailFr:"Une balade guidée d'une heure à la campagne.", detailEn:"A one-hour guided countryside walk.", price:60 },
+  { id:"rage-room", type:"experience", icon:"✹", color:"#8b4f4a", fr:"Une séance dans une rage room", en:"A rage room session", detailFr:"Quarante-cinq minutes pour casser des objets en sécurité.", detailEn:"Forty-five minutes of safely smashing objects.", price:95 },
+  { id:"custom-neon", type:"product", icon:"≈", color:"#8a4f75", fr:"Une enseigne néon personnalisée", en:"A custom neon sign", detailFr:"Un mot ou symbole fabriqué sur mesure.", detailEn:"A custom-made word or symbol.", price:140 },
+  { id:"dark-dinner", type:"experience", icon:"◐", color:"#4f586d", fr:"Un dîner gastronomique dans le noir", en:"A fine-dining meal in the dark", detailFr:"Un menu surprise servi dans l'obscurité complète.", detailEn:"A surprise menu served in total darkness.", price:210 },
+  { id:"sleep-capsule", type:"product", icon:"◒", color:"#536b78", fr:"Une capsule de sieste de bureau", en:"An office nap capsule", detailFr:"Un fauteuil fermé avec lumière et musique intégrées.", detailEn:"An enclosed chair with built-in light and music.", price:380 },
+  { id:"racing-simulator", type:"product", icon:"⌁", color:"#76524d", fr:"Un simulateur de course complet", en:"A full racing simulator", detailFr:"Siège, volant, pédales et écran ultra-large.", detailEn:"Seat, wheel, pedals, and an ultrawide display.", price:950 },
+  { id:"aurora-igloo", type:"experience", icon:"✦", color:"#48726f", fr:"Une nuit en igloo sous les aurores boréales", en:"A night in an igloo under the northern lights", detailFr:"Une nuit dans un dôme vitré chauffé avec petit-déjeuner.", detailEn:"One night in a heated glass dome with breakfast.", price:1300 },
+  { id:"city-billboard", type:"experience", icon:"▣", color:"#596581", fr:"Votre photo sur un panneau publicitaire", en:"Your photo on a city billboard", detailFr:"Une campagne d'affichage locale pendant vingt-quatre heures.", detailEn:"A local billboard campaign lasting twenty-four hours.", price:2500 }
+);
 
 const LADDER_PACKS = [
   ["umbrella-hat","gold-burger","lego-eiffel","castle-night","private-jet"],
@@ -100,6 +112,13 @@ const LADDER_PACKS = [
   ,["heated-slippers","pocket-projector","arcade-cabinet","deep-sea-expedition","spaceflight"]
   ,["perfume-workshop","treehouse-weekend","volcano-flight","moon-meteorite","submarine"]
 ];
+LADDER_PACKS.push(
+  ["pizza-scissors","alpaca-walk","custom-neon","sleep-capsule","aurora-igloo"],
+  ["mini-waffle","rage-room","dark-dinner","racing-simulator","city-billboard"],
+  ["pizza-scissors","heated-slippers","custom-neon","treehouse-weekend","city-billboard"],
+  ["mini-waffle","alpaca-walk","sleep-capsule","racing-simulator","volcano-flight"],
+  ["rage-room","dark-dinner","pocket-projector","aurora-igloo","large-3d-printer"]
+);
 
 const setupScreen = document.querySelector("#setup-screen");
 const playScreen = document.querySelector("#play-screen");

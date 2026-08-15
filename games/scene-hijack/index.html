@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#100b1c">
+    <title>Scene Hijack</title>
+    <meta name="description" content="Improvisez une scène pendant que la télé change toutes les règles.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="game.css">
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="back-link" href="../"><span aria-hidden="true">&larr;</span><span data-i18n="games">Jeux</span></a>
+        <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i></span><span>Scene Hijack</span></div>
+        <div class="header-actions"><button class="icon-button" id="sound-button" type="button" aria-label="Couper le son">&#9835;</button><button class="language-button" id="language-button" type="button">EN</button></div>
+      </header>
+
+      <section class="screen setup-screen" id="setup-screen">
+        <header class="hero">
+          <p data-i18n="setupEyebrow">Deux acteurs. Une scène. Zéro contrôle.</p>
+          <h1 data-i18n="setupTitle">Jouez la scène.</h1>
+          <h2 data-i18n="setupAccent">La télé va la détourner.</h2>
+          <p class="hero-copy" data-i18n="setupCopy">Commencez normalement. À chaque clap, une nouvelle contrainte transforme l'improvisation.</p>
+          <div class="clapper" aria-hidden="true"><span></span><i></i><i></i><i></i></div>
+        </header>
+
+        <section class="rules">
+          <article><strong>01</strong><div><h3 data-i18n="ruleOneTitle">Distribuez les rôles</h3><p data-i18n="ruleOne">Deux joueurs montent sur scène. Les autres deviennent le public.</p></div></article>
+          <article><strong>02</strong><div><h3 data-i18n="ruleTwoTitle">Survivez aux hijacks</h3><p data-i18n="ruleTwo">De nouvelles contraintes apparaissent automatiquement pendant la scène.</p></div></article>
+          <article><strong>03</strong><div><h3 data-i18n="ruleThreeTitle">Élisez la star</h3><p data-i18n="ruleThree">Le public choisit l'acteur qui a le mieux utilisé les rebondissements.</p></div></article>
+        </section>
+
+        <section class="settings-panel">
+          <div class="setting-row">
+            <div><span data-i18n="players">Joueurs</span><small data-i18n="playersHelp">Asseyez-vous dans l'ordre</small></div>
+            <div class="segments" data-setting="players"><button type="button" data-value="5">5</button><button class="is-active" type="button" data-value="6">6</button><button type="button" data-value="7">7</button></div>
+          </div>
+          <div class="cast-preview" id="cast-preview"></div>
+          <div class="settings-grid">
+            <div class="setting-row compact"><div><span data-i18n="duration">Durée d'une scène</span><small data-i18n="durationHelp">3 rebondissements par scène</small></div><div class="segments"><button class="is-active" type="button" data-setting-button="duration" data-value="60">60s</button><button type="button" data-setting-button="duration" data-value="90">90s</button></div></div>
+            <div class="setting-row compact"><div><span data-i18n="length">Casting</span><small id="length-help">6 scènes · 2 passages chacun</small></div><div class="segments words"><button class="is-active" type="button" data-setting-button="length" data-value="standard" data-i18n="standard">Standard</button><button type="button" data-setting-button="length" data-value="encore" data-i18n="encore">Encore</button></div></div>
+          </div>
+          <button class="button primary start-button" id="start-button" type="button"><span data-i18n="start">Lancer le casting</span><span aria-hidden="true">&rarr;</span></button>
+          <p class="no-input"><span aria-hidden="true">&#10003;</span><span data-i18n="noInput">Aucun téléphone et rien à écrire. Une télécommande suffit.</span></p>
+        </section>
+      </section>
+
+      <section class="screen game-screen" id="game-screen" hidden>
+        <div class="round-bar"><div><span id="round-label">Scène 1 sur 6</span><strong id="score-label">Le public observe</strong></div><button class="button secondary" id="change-button" type="button"><span aria-hidden="true">&#8635;</span><span data-i18n="change">Changer</span></button></div>
+
+        <section class="ready-stage" id="ready-stage">
+          <div class="genre-chip" id="genre-label">Quotidien détraqué</div>
+          <p data-i18n="yourScene">Votre scène</p>
+          <h1 id="scene-title">Le dernier croissant</h1>
+          <div class="casting">
+            <article class="actor-card actor-a"><span class="actor-token" id="ready-token-a">1</span><div><small data-i18n="actor">Acteur</small><strong id="ready-name-a">Joueur 1</strong><p id="role-a">Le client qui prétend l'avoir réservé</p></div></article>
+            <span class="versus" data-i18n="and">avec</span>
+            <article class="actor-card actor-b"><span class="actor-token" id="ready-token-b">4</span><div><small data-i18n="actor">Acteur</small><strong id="ready-name-b">Joueur 4</strong><p id="role-b">Le serveur qui veut fermer</p></div></article>
+          </div>
+          <p class="ready-tip" data-i18n="readyTip">Vous pouvez lire vos rôles à voix haute. Quand vous êtes prêts, le chrono démarre.</p>
+          <button class="button primary action-button" id="start-scene-button" type="button"><span data-i18n="startScene">Moteur… improvisez !</span><span aria-hidden="true">&#9654;</span></button>
+        </section>
+
+        <section class="live-stage" id="live-stage" hidden>
+          <div class="live-scene"><span id="live-genre">Quotidien détraqué</span><strong id="live-title">Le dernier croissant</strong></div>
+          <div class="stage-board">
+            <article class="mini-actor"><span class="actor-token" id="live-token-a">1</span><div><strong id="live-name-a">Joueur 1</strong><small id="live-role-a">Le client qui prétend l'avoir réservé</small></div></article>
+            <div class="timer" id="timer"><span id="timer-value">60</span><small data-i18n="seconds">secondes</small></div>
+            <article class="mini-actor right"><div><strong id="live-name-b">Joueur 4</strong><small id="live-role-b">Le serveur qui veut fermer</small></div><span class="actor-token" id="live-token-b">4</span></article>
+          </div>
+          <section class="twist-card" id="twist-card">
+            <span class="clap-label"><i aria-hidden="true"></i><span id="twist-count">MISE EN PLACE</span></span>
+            <h1 id="twist-text">Jouez la situation normalement… pour l'instant.</h1>
+          </section>
+          <div class="live-footer"><span id="twist-status">Prochain hijack bientôt</span><button class="button secondary" id="hijack-button" type="button"><span data-i18n="hijackNow">Hijack maintenant</span><span aria-hidden="true">&#9889;</span></button><button class="button primary finish-button" id="finish-button" type="button" data-i18n="finish">Terminer la scène</button></div>
+        </section>
+
+        <section class="vote-stage" id="vote-stage" hidden>
+          <p data-i18n="cut">Coupez !</p><h1 data-i18n="whoStole">Qui a volé la scène ?</h1><span data-i18n="voteHelp">Le public débat, puis sélectionne un acteur.</span>
+          <div class="vote-grid">
+            <button class="vote-card" id="vote-a" type="button"><span class="actor-token" id="vote-token-a">1</span><strong id="vote-name-a">Joueur 1</strong><small id="vote-role-a">Le client</small><i data-i18n="awardPoint">Donner le point</i></button>
+            <button class="vote-card" id="vote-b" type="button"><span class="actor-token" id="vote-token-b">4</span><strong id="vote-name-b">Joueur 4</strong><small id="vote-role-b">Le serveur</small><i data-i18n="awardPoint">Donner le point</i></button>
+          </div>
+        </section>
+
+        <section class="result-stage" id="result-stage" hidden>
+          <div class="spotlight" aria-hidden="true"></div><p data-i18n="sceneStealer">Voleur de scène</p><span class="winner-round-token" id="round-winner-token">1</span><h1 id="round-winner-name">Joueur 1</h1><strong data-i18n="pointWon">+1 point</strong>
+          <button class="button primary action-button" id="next-button" type="button"><span id="next-label">Scène suivante</span><span aria-hidden="true">&rarr;</span></button>
+        </section>
+      </section>
+
+      <section class="screen final-screen" id="final-screen" hidden>
+        <header><p data-i18n="finalEyebrow">La troupe a voté</p><h1 data-i18n="finalTitle">Rappel final</h1><span data-i18n="finalCopy">Les meilleurs détournements de la soirée.</span></header>
+        <div class="champion" id="champion"></div><div class="leaderboard" id="leaderboard"></div>
+        <div class="final-actions"><button class="button secondary" id="settings-button" type="button" data-i18n="settings">Paramètres</button><button class="button primary" id="again-button" type="button"><span data-i18n="again">Rejouer</span><span aria-hidden="true">&#8635;</span></button></div>
+      </section>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
