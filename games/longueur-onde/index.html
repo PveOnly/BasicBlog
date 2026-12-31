@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a2628">
+  <title>Sur la même longueur d’onde</title>
+  <meta name="description" content="Donnez un indice et faites deviner une position secrète sur une échelle de 0 à 100.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="scales.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header>
+    <a id="back" class="plain" href="../"><span aria-hidden="true">←</span> <span data-copy="games">Jeux</span></a>
+    <button id="leave" class="plain" hidden><span aria-hidden="true">←</span> <span data-copy="leave"></span></button>
+    <div class="tools">
+      <button id="rules" class="plain">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12 12 14m0 3h0"/></svg>
+        <span data-copy="rules"></span>
+      </button>
+      <button id="lang" class="small">EN</button>
+    </div>
+  </header>
+  <main>
+    <section id="setup">
+      <div class="poster">
+        <img src="cover.svg" width="720" height="405" alt="">
+        <h1><span data-copy="first"></span><strong data-copy="second"></strong></h1>
+        <p data-copy="hook"></p>
+      </div>
+      <div class="panel">
+        <div class="line">
+          <h2 data-copy="players"></h2>
+          <div class="stepper">
+            <button id="minus" class="small">−</button>
+            <output id="count"></output>
+            <button id="plus" class="small">+</button>
+          </div>
+        </div>
+        <div class="seats" id="seats"></div>
+        <p class="hint" data-copy="edit"></p>
+        <div class="options">
+          <div class="line">
+            <h2 data-copy="rounds"></h2>
+            <div class="segments" id="rounds"></div>
+          </div>
+          <p class="hint" id="total"></p>
+        </div>
+        <button id="start" class="primary"><span data-copy="start"></span><span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+    <section id="play" hidden>
+      <div class="round-info"><span id="round"></span><span id="status"></span></div>
+      <div class="meter"><div id="progress"></div></div>
+      <div id="handoff">
+        <img src="cover.svg" width="720" height="405" alt="">
+        <p class="eyebrow" data-copy="role"></p>
+        <h2 id="reader"></h2>
+        <p data-copy="eyes"></p>
+        <button id="show" class="primary" data-copy="show"></button>
+      </div>
+      <div id="radio" hidden>
+        <p id="mode" class="eyebrow"></p>
+        <h2 id="message"></h2>
+        <div id="scale">
+          <div class="ends"><span id="low"></span><span id="high"></span></div>
+          <div id="rail">
+            <div id="zone" hidden></div>
+            <div id="target" class="pin" hidden></div>
+            <div id="guess" class="pin" hidden></div>
+            <input id="dial" type="range" min="0" max="100" step="1" value="50" hidden>
+          </div>
+          <div class="ticks" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+        </div>
+        <div id="adjust" hidden>
+          <button class="small" id="down">−</button>
+          <output for="dial" id="value"></output>
+          <button class="small" id="up">+</button>
+        </div>
+        <p id="detail"></p>
+        <div class="actions">
+          <button id="redraw" class="secondary" data-copy="redraw"></button>
+          <button id="hide" class="primary" data-copy="hide"></button>
+          <button id="reveal" class="primary" data-copy="reveal"></button>
+          <button id="next" class="primary"></button>
+        </div>
+      </div>
+    </section>
+    <section id="final" hidden>
+      <p class="eyebrow" data-copy="over"></p>
+      <h2 id="result"></h2>
+      <div id="results"></div>
+      <div class="actions">
+        <button class="secondary" id="reset" data-copy="reset"></button>
+        <button class="primary" id="again" data-copy="again"></button>
+      </div>
+    </section>
+  </main>
+  <dialog id="help" aria-labelledby="how">
+    <h2 id="how" data-copy="rules"></h2>
+    <ol><li data-copy="one"></li><li data-copy="two"></li><li data-copy="three"></li></ol>
+    <p class="example" data-copy="example"></p>
+    <form method="dialog"><button class="primary" data-copy="ok"></button></form>
+  </dialog>
+  <dialog id="rename" aria-labelledby="edit-title">
+    <form id="edit">
+      <h2 id="edit-title"></h2>
+      <input id="name" type="text" autocomplete="off" maxlength="16" aria-labelledby="edit-title">
+      <p id="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="secondary" id="cancel" data-copy="cancel"></button>
+        <button type="submit" class="primary" data-copy="save"></button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="quit" aria-labelledby="question">
+    <h2 id="question" data-copy="question"></h2>
+    <p data-copy="warning"></p>
+    <div class="actions">
+      <button id="stay" class="primary" data-copy="stay"></button>
+      <button id="stop" class="secondary" data-copy="leave"></button>
+    </div>
+  </dialog>
+</body>
+</html>

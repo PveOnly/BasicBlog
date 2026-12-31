@@ -107,11 +107,25 @@ games/
     |-- game.js
     |-- cover.png
     `-- favicon.svg
-`-- scene-hijack/
+|-- scene-hijack/
     |-- index.html
     |-- game.css
     |-- game.js
     |-- cover.png
+    `-- favicon.svg
+|-- telepathie/
+    |-- index.html
+    |-- game.css
+    |-- game.js
+    |-- prompts.js
+    |-- cover.svg
+    `-- favicon.svg
+`-- longueur-onde/
+    |-- index.html
+    |-- game.css
+    |-- game.js
+    |-- scales.js
+    |-- cover.svg
     `-- favicon.svg
 ```
 

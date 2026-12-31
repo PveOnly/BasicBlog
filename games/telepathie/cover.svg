@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" fill="none">
+  <defs>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2" fill="#281345" opacity=".28"/></pattern>
+    <path id="spark" d="M0 -21 Q3 -3 16 0 Q3 3 0 21 Q-3 3 -16 0 Q-3 -3 0 -21"/>
+    <g id="thought" stroke="#18142f" stroke-width="7" stroke-linejoin="round">
+      <path d="M-55 22 C-100 2 -75 -51 -39 -48 C-24 -84 32 -80 43 -49 C93 -51 101 19 63 26 C54 62 -1 64 -18 50 Q-46 60 -55 22Z" fill="#cec1ff" transform="translate(0 6)"/>
+      <path d="M-55 22 C-100 2 -75 -51 -39 -48 C-24 -84 32 -80 43 -49 C93 -51 101 19 63 26 C54 62 -1 64 -18 50 Q-46 60 -55 22Z" fill="#fff8df"/>
+      <path d="M0 29 C-6 22 -47 -3 -34 -26 Q-20 -46 0 -25 Q19 -46 34 -26 C47 -3 6 22 0 29Z" fill="#ff608c" stroke-width="6"/>
+      <path d="M-24 -16 Q-22 -23 -16 -22" stroke="white" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <path id="body" d="M-107 53 C-103 15 -120 -24 -81 -71 C-44 -115 31 -122 71 -76 C104 -40 88 16 117 44 C136 68 111 91 85 81 Q62 70 48 90 Q20 121 -8 91 Q-22 75 -45 92 C-95 122 -117 89 -107 53Z"/>
+    <g id="pal" stroke="#18142f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#body" fill="currentColor"/>
+      <path d="M-94 -54 C-106 48 -46 82 44 61 C70 57 90 45 100 19 Q143 72 106 81 Q76 69 47 89 Q20 121 -8 91 Q-22 75 -45 92 C-95 122 -117 89 -107 53 Q-110 -24 -94 -54Z" fill="#3c1462" opacity=".23" stroke="none"/>
+      <path d="M-100 -33 Q-75 63 -7 78 Q-36 78 -61 91 Q-101 109 -103 68Z" fill="url(#dots)" stroke="none"/>
+      <path d="M-71 -51 Q-58 -75 -33 -78 M-17 -82 L-14 -82" fill="none" stroke="#fff9df" opacity=".8" stroke-width="11"/>
+      <g fill="#18142f" stroke="none">
+        <ellipse cx="-5" cy="-19" rx="14" ry="25"/><ellipse cx="57" cy="-22" rx="13" ry="24"/>
+        <g fill="white"><circle cx="0" cy="-29" r="5"/><circle cx="61" cy="-32" r="5"/></g>
+        <g fill="#ff758d"><ellipse cx="-35" cy="7" rx="16" ry="9"/><ellipse cx="81" cy="1" rx="11" ry="8"/></g>
+      </g>
+      <path d="M14 9 Q30 30 47 6" fill="none" stroke-width="7"/>
+      <path d="M-64 16 C-112 6 -133 -40 -147 -19 Q-168 19 -104 53 M72 55 Q111 -2 127 17 Q145 40 95 76" fill="currentColor"/>
+    </g>
+  </defs>
+  <g stroke="#9785ee" opacity=".42" stroke-width="2">
+    <ellipse cx="360" cy="229" rx="337" ry="97" transform="rotate(-13 360 229)"/>
+    <ellipse cx="360" cy="229" rx="337" ry="97" transform="rotate(13 360 229)" stroke-dasharray="6 8"/>
+  </g>
+  <ellipse cx="360" cy="364" rx="222" ry="16" fill="#0c081f" opacity=".65"/>
+  <g stroke="#18142f" stroke-width="6" fill="#fff8df">
+    <circle cx="180" cy="133" r="14"/><circle cx="203" cy="155" r="8"/>
+    <circle cx="540" cy="133" r="14"/><circle cx="517" cy="155" r="8"/>
+  </g>
+  <use href="#thought" transform="translate(236 85) rotate(-10)"/>
+  <use href="#thought" transform="translate(484 85) rotate(10)"/>
+  <use href="#pal" color="#b098ff" transform="translate(214 252) rotate(-6)"/>
+  <use href="#pal" color="#c5f771" transform="translate(506 252) scale(-1 1) rotate(-6)"/>
+  <g fill="#ffe687">
+    <use href="#spark" transform="translate(354 181) scale(1.35)"/>
+    <use href="#spark" transform="translate(101 98) scale(1.2)"/>
+    <use href="#spark" transform="translate(633 312)"/>
+    <use href="#spark" transform="translate(77 322) scale(.65)"/>
+  </g>
+  <g fill="#fff8df">
+    <use href="#spark" transform="translate(622 92) scale(.85)"/>
+    <use href="#spark" transform="translate(383 153) scale(.52)"/>
+    <circle cx="132" cy="63" r="4"/><circle cx="583" cy="165" r="6"/><circle cx="357" cy="333" r="5"/>
+  </g>
+  <path d="M340 88h11l6 -21 8 39 5 -18h11" stroke="#ff86ac" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
